@@ -1,39 +1,39 @@
 ---
 name : "ralplan"
-description : "Create a strict, quality-first execution plan with explicit gates and rollback-ready sequencing."
+description : "创建严格的、质量优先的执行计划，具有明确的门控和可回滚的排序。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill when planning must prioritize correctness and risk control over speed.
+当规划必须优先考虑正确性和风险控制而非速度时，使用此技能。
 
-## Trigger
+## 触发条件
 
-- High-risk refactors or migrations
-- Security or reliability-sensitive changes
-- User asks for strict planning before coding
+- 高风险重构或迁移
+- 安全性或可靠性敏感的更改
+- 用户要求在编码之前进行严格规划
 
-## Workflow
+## 工作流程
 
-1. Define objective, constraints, and non-goals.
-2. Build a stage-gated plan (`plan -> prd -> exec -> verify -> fix`).
-3. Define hard pass/fail criteria per stage.
-4. Include rollback points and stop conditions.
-5. Add validation gates before release readiness.
+1. 定义目标、约束和非目标。
+2. 构建阶段门控计划（`plan -> prd -> exec -> verify -> fix`）。
+3. 定义每个阶段的硬通过/失败标准。
+4. 包括回滚点和停止条件。
+5. 在发布就绪性之前添加验证门控。
 
-## Output Template
+## 输出模板
 
 ```markdown
-## Goal
+## 目标
 - ...
 
-## Stage Gates
-| Stage | Entry Criteria | Exit Criteria | Owner |
+## 阶段门控
+| 阶段 | 进入标准 | 退出标准 | 负责人 |
 | --- | --- | --- | --- |
 
-## Risk Controls
+## 风险控制
 - ...
 
-## Rollback Plan
+## 回滚计划
 - ...
 ```

@@ -1,42 +1,42 @@
 ---
 name : "execute"
-description : "Implement a scoped task quickly and safely, then validate and summarize changes."
+description : "快速且安全地实现范围限定的任务，然后验证和总结更改。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill when the task is implementation-ready and requires code changes now.
+当任务已准备好实现并且现在需要代码更改时，使用此技能。
 
-## Trigger
+## 触发条件
 
-- User asks to implement, refactor, or fix code directly
-- A plan already exists and a specific phase is selected
+- 用户要求直接实现、重构或修复代码
+- 计划已存在并选择了特定阶段
 
-## Workflow
+## 工作流程
 
-1. Confirm exact scope and acceptance criteria.
-2. Load only relevant files and preserve existing conventions.
-3. Implement the smallest viable diff.
-4. Run the most relevant checks/tests.
-5. Summarize changed files, validation, and remaining work.
+1. 确认确切的范围和验收标准。
+2. 仅加载相关文件并保留现有约定。
+3. 实现最小的可行差异。
+4. 运行最相关的检查/测试。
+5. 总结更改的文件、验证和剩余工作。
 
-## Output Template
+## 输出模板
 
 ```markdown
-## Scope
+## 范围
 - ...
 
-## Files Changed
+## 已更改文件
 - ...
 
-## Validation
+## 验证
 - ...
 
-## Follow-ups
+## 后续
 - ...
 ```
 
-## Notes
+## 注意事项
 
-- Escalate to `omi-reviewer` for high-risk or cross-cutting changes.
-- Use `omi-debugger` immediately when checks fail.
+- 对于高风险或跨领域的更改，升级到 `omi-reviewer`。
+- 当检查失败时立即使用 `omi-debugger`。

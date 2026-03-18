@@ -1,35 +1,35 @@
-description = "Apply conditional omi rule packs based on task and context triggers."
+description = "根据任务和上下文触发器应用条件性 omi 规则包。"
 prompt = """
-Run omi `rules` injector.
+运行 omi `rules` 注入器。
 
-Input:
+输入：
 $ARGUMENTS
 
-Protocol:
-1. Detect task triggers from request text and changed-file context.
-2. Activate only relevant rule packs.
-3. Explain each active rule and expected behavior.
-4. Persist active rules when filesystem tools are available (`.omi/state/rules.md`).
+协议：
+1. 从请求文本和更改文件上下文中检测任务触发器。
+2. 仅激活相关的规则包。
+3. 解释每个活动规则和预期行为。
+4. 当文件系统工具可用时持久化活动规则（`.omi/state/rules.md`）。
 
-Rule pack matrix:
-- `tests-required`: activate when behavior code changes.
-- `migration-safety`: activate when schema, contract, or config migration appears.
-- `security-review`: activate when auth, token, secret, or permission surfaces appear.
-- `docs-sync`: activate when user-facing behavior or commands change.
-- `perf-watch`: activate when hot paths, loops, or batch jobs are touched.
+规则包矩阵：
+- `tests-required`：当行为代码更改时激活。
+- `migration-safety`：当出现模式、合约或配置迁移时激活。
+- `security-review`：当出现认证、令牌、秘密或权限表面时激活。
+- `docs-sync`：当面向用户的行为或命令更改时激活。
+- `perf-watch`：当触及热路径、循环或批处理作业时激活。
 
-Output format:
-## Trigger Detection
-| Trigger | Matched | Evidence |
+输出格式：
+## 触发器检测
+| 触发器 | 已匹配 | 证据 |
 | --- | --- | --- |
 
-## Active Rules
+## 活动规则
 1. ...
 2. ...
 
-## Enforced Behavior
+## 强制执行行为
 - ...
 
-## Recommended Next Command
+## 建议的下一个命令
 - ...
 """

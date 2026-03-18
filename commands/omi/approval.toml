@@ -1,25 +1,25 @@
-description = "Inspect or set omi approval posture (suggest, auto, full-auto) for autonomous workflow control."
+description = "检查或设置 omi 批准姿态（suggest、auto、full-auto）用于自主工作流控制。"
 prompt = """
-Run omi approval-posture manager.
+运行 omi 批准姿态管理器。
 
-Input:
+输入：
 $ARGUMENTS
 
-Protocol:
-1. Parse requested approval posture.
-2. Supported values:
-   - `suggest` (default): propose actions and require explicit approval for side effects
-   - `auto`: auto-approve low-risk routine actions, escalate high-risk actions for approval
-   - `full-auto`: proceed without routine confirmations, but still escalate destructive/high-risk operations
-3. If no value is provided, show current posture from `.omi/state/approval.json` when available.
-4. Apply guardrails by posture:
-   - destructive operation checks
-   - secret/credential handling checks
-   - production-impact confirmation checks
-5. If filesystem tools are available, write/update `.omi/state/approval.json`.
-6. Clarify boundary: this sets omi policy posture and does not directly reconfigure iFLOW CLI runtime approval flags.
+协议：
+1. 解析请求的批准姿态。
+2. 支持的值：
+   - `suggest`（默认）：建议操作并要求对副作用进行明确批准
+   - `auto`：自动批准低风险的常规操作，将高风险操作升级以供批准
+   - `full-auto`：在无需常规确认的情况下继续，但仍会升级破坏性/高风险操作
+3. 如果未提供值，从 `.omi/state/approval.json` 显示当前姿态（如果可用）。
+4. 按姿态应用护栏：
+   - 破坏性操作检查
+   - 秘密/凭据处理检查
+   - 生产影响确认检查
+5. 如果文件系统工具可用，写入/更新 `.omi/state/approval.json`。
+6. 澄清边界：这设置了 omi 策略姿态，不会直接重新配置 iFLOW CLI 运行时批准标志。
 
-Suggested `approval.json` shape:
+建议的 `approval.json` 格式：
 {
   "mode": "suggest|auto|full-auto",
   "side_effect_policy": "confirm|risk-based|autonomous-with-guardrails",
@@ -28,17 +28,17 @@ Suggested `approval.json` shape:
   "source": "omi:approval"
 }
 
-Output format:
-## Approval Status
-- current:
-- requested:
-- applied:
-- persisted:
+输出格式：
+## 批准状态
+- 当前：
+- 请求：
+- 已应用：
+- 已持久化：
 
-## Guardrail Policy
-| Operation Class | suggest | auto | full-auto |
+## 护栏策略
+| 操作类别 | suggest | auto | full-auto |
 | --- | --- | --- | --- |
 
-## Next Command
+## 下一个命令
 - ...
 """

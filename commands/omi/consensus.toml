@@ -1,29 +1,29 @@
-description = "Generate and converge on the best option through structured multi-agent comparison."
+description = "通过结构化的多智能体比较生成并收敛到最佳选项。"
 prompt = """
-Run omi `consensus` mode.
+运行 omi `consensus` 模式。
 
-Decision topic:
+决策主题：
 $ARGUMENTS
 
-Protocol:
-1. Delegate criteria definition to `omi-consensus`.
-2. Gather architecture and delivery options from `omi-architect` and `omi-planner`.
-3. Use `omi-reviewer` to stress-test each option for risk.
-4. Score options against criteria (delivery speed, correctness risk, maintainability, reversibility).
-5. Choose one option and provide execution handoff.
+协议：
+1. 将标准定义委派给 `omi-consensus`。
+2. 从 `omi-architect` 和 `omi-planner` 收集架构和交付选项。
+3. 使用 `omi-reviewer` 对每个选项进行风险压力测试。
+4. 根据标准对选项评分（交付速度、正确性风险、可维护性、可逆性）。
+5. 选择一个选项并提供执行交接。
 
-Output format:
-## Decision Criteria
+输出格式：
+## 决策标准
 - ...
 
-## Option Comparison
-| Option | Speed | Risk | Maintainability | Reversibility | Notes |
+## 选项比较
+| 选项 | 速度 | 风险 | 可维护性 | 可逆性 | 说明 |
 | --- | --- | --- | --- | --- | --- |
 
-## Chosen Option
+## 已选选项
 - ...
 
-## Execution Handoff
+## 执行交接
 1. ...
 2. ...
 3. ...

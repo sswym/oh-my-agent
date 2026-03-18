@@ -1,33 +1,33 @@
-description = "Stage 4/5: Verify implementation against acceptance criteria and regression risks."
+description = "阶段 4/5：根据验收标准和回归风险验证实现。"
 prompt = """
-Run omi `team-verify`.
+运行 omi `team-verify`。
 
-Task:
+任务：
 $ARGUMENTS
 
-Protocol:
-1. Delegate review to `omi-reviewer`.
-2. Delegate acceptance-gate checks to `omi-verifier`.
-3. Validate each acceptance criterion with evidence.
-4. Classify issues as blocker, major, or minor.
-5. Produce targeted fix list for `team-fix`.
+协议：
+1. 将审查委派给 `omi-reviewer`。
+2. 将验收门控检查委派给 `omi-verifier`。
+3. 用证据验证每个验收标准。
+4. 将问题分类为阻塞、主要或次要。
+5. 为 `team-fix` 生成有针对性的修复列表。
 
-Output format:
-## Stage
+输出格式：
+## 阶段
 - team-verify
 
-## Acceptance Matrix
-| Criterion | Status (pass/fail/unknown) | Evidence | Owner |
+## 验收矩阵
+| 标准 | 状态（通过/失败/未知） | 证据 | 负责人 |
 | --- | --- | --- | --- |
 
-## Review Findings
+## 审查发现
 - ...
 
-## Fix Backlog
+## 修复待办列表
 1. ...
 2. ...
 3. ...
 
-## Release Readiness
+## 发布就绪性
 - ...
 """

@@ -1,32 +1,32 @@
-description = "Create a compact checkpoint snapshot for long-running omi sessions."
+description = "为长时间运行的 omi 会话创建紧凑的检查点快照。"
 prompt = """
-Create an omi checkpoint snapshot.
+创建 omi 检查点快照。
 
-Context:
+上下文：
 $ARGUMENTS
 
-Protocol:
-1. Summarize objective, active stage, and current mode.
-2. Capture completed work and remaining TODOs.
-3. Capture key decisions and open risks.
-4. Provide a one-command resume hint.
-5. If filesystem tools are available, write/update `.omi/state/checkpoint.md`.
+协议：
+1. 总结目标、活动阶段和当前模式。
+2. 捕获已完成的工作和剩余的待办事项。
+3. 捕获关键决策和开放风险。
+4. 提供单命令恢复提示。
+5. 如果文件系统工具可用，写入/更新 `.omi/state/checkpoint.md`。
 
-Output format:
-## Checkpoint
-- objective:
-- mode:
-- stage:
+输出格式：
+## 检查点
+- 目标：
+- 模式：
+- 阶段：
 
-## Completed
+## 已完成
 - ...
 
-## Remaining
+## 剩余
 - ...
 
-## Risks
+## 风险
 - ...
 
-## Resume
+## 恢复
 - ...
 """

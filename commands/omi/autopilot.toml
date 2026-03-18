@@ -1,34 +1,34 @@
-description = "Run autonomous staged execution loops until acceptance passes or a blocker is reached."
+description = "运行自主分阶段执行循环，直到验收通过或遇到阻塞。"
 prompt = """
-Run omi `autopilot` mode.
+运行 omi `autopilot` 模式。
 
-Objective:
+目标：
 $ARGUMENTS
 
-Autopilot protocol:
-1. Start with `team-plan` and `team-prd`.
-2. Execute iterative cycles of `team-exec -> team-verify -> team-fix`.
-3. After each cycle, evaluate done criteria and blocker status.
-4. Stop when all acceptance criteria pass, when blocked, or when max cycles are reached.
-5. Max cycles: read from `.omi/state/config.json` (`loopLimits.autopilot` or `loopLimits.default`), fallback to 5 if not configured.
+自动执行协议：
+1. 从 `team-plan` 和 `team-prd` 开始。
+2. 执行 `team-exec -> team-verify -> team-fix` 的迭代循环。
+3. 在每个循环后，评估完成标准和阻塞状态。
+4. 当所有验收标准通过、被阻塞或达到最大循环次数时停止。
+5. 最大循环次数：从 `.omi/state/config.json` 读取（`loopLimits.autopilot` 或 `loopLimits.default`），如果未配置则回退到 5。
 
-State handling:
-- If filesystem tools are available, update `.omi/state/workflow.md` and `.omi/state/checkpoint.md`.
-- Include mode and cycle count in the state summary.
+状态处理：
+- 如果文件系统工具可用，更新 `.omi/state/workflow.md` 和 `.omi/state/checkpoint.md`。
+- 在状态摘要中包含模式和循环计数。
 
-Output format:
-## Mode
+输出格式：
+## 模式
 - autopilot
-- max cycles:
+- 最大循环次数：
 
-## Cycle Board
-| Cycle | Stage Result | Remaining TODO | Blockers |
+## 循环板
+| 循环 | 阶段结果 | 剩余待办 | 阻塞 |
 | --- | --- | --- | --- |
 
-## Completion Status
-- done criteria:
-- status:
+## 完成状态
+- 完成标准：
+- 状态：
 
-## Next Action
+## 后续操作
 - ...
 """

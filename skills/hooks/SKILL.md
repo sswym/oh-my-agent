@@ -1,48 +1,48 @@
 ---
 name : "hooks"
-description : "Operate omi's extension-native hook pipeline with deterministic triggers, safety gates, and efficiency budgets."
+description : "操作 omi 的扩展原生钩子管道，具有确定性触发器、安全门控和效率预算。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill to keep long sessions stable by turning recurrent workflow signals into explicit hook actions.
+使用此技能通过将重复的工作流信号转换为显式钩子操作来保持长时间会话稳定。
 
-## Trigger
+## 触发条件
 
-- User asks for hook setup, hook tuning, or hook debugging
-- Session has repeated blockers, context drift, or verify-loop churn
-- Team needs safer autonomous operation in delegated/worker turns
+- 用户要求钩子设置、钩子调整或钩子调试
+- 会话有重复的阻塞、上下文漂移或验证循环波动
+- 团队在委托/工作轮次中需要更安全的自主操作
 
-## Workflow
+## 工作流程
 
-1. Identify active native events and needed derived signals.
-2. Assign each trigger to one execution lane (`P0-safety`, `P1-quality`, `P2-optimization`).
-3. Enforce deterministic order, idempotency keys, debounce, and timeout budgets.
-4. Enforce team-safety policy for worker/delegated sessions.
-5. Recommend validation (`/omi:hooks-validate`) and dry-run (`/omi:hooks-test`) before high-autonomy loops.
+1. 识别活动原生事件和所需的派生信号。
+2. 将每个触发器分配到一个执行通道（`P0-safety`、`P1-quality`、`P2-optimization`）。
+3. 强制执行确定性顺序、幂等键、去抖动和超时预算。
+4. 为工作器/委托会话强制执行团队安全策略。
+5. 在高自主循环之前推荐验证（`/omi:hooks-validate`）和试运行（`/omi:hooks-test`）。
 
-## Guardrails
+## 护栏
 
-- Do not enable side-effect hooks in worker sessions unless user explicitly requests.
-- Keep non-critical hooks fail-open to avoid deadlocks.
-- Escalate when hook failures are safety-critical or repeatedly blocking progress.
+- 不要在工作器会话中启用副作用钩子，除非用户明确要求。
+- 保持非关键钩子失败开放以避免死锁。
+- 当钩子失败是安全关键或重复阻塞进度时升级。
 
-## Output Template
+## 输出模板
 
 ```markdown
-## Hook Plan
-- profile:
-- enabled events:
-- derived signals:
+## 钩子计划
+- 配置文件：
+- 已启用事件：
+- 派生信号：
 
-## Lane Assignment
-| Lane | Triggers | Purpose | Budget |
+## 通道分配
+| 通道 | 触发器 | 目的 | 预算 |
 | --- | --- | --- | --- |
 
-## Safety Policy
+## 安全策略
 - ...
 
-## Next Commands
+## 下一个命令
 1. /omi:hooks-validate
 2. /omi:hooks-test
 ```

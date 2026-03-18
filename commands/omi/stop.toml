@@ -1,27 +1,27 @@
-description = "Gracefully stop active autonomous workflow and produce resume-ready handoff."
+description = "优雅地停止活动自主工作流并生成可恢复的交接。"
 prompt = """
-Stop active omi autonomous workflow.
+停止活动 omi 自主工作流。
 
-Context:
+上下文：
 $ARGUMENTS
 
-Protocol:
-1. Determine active mode/lifecycle state from context or `.omi/state/*` if available.
-2. Mark workflow as stopped (do not discard progress).
-3. Summarize completed work, open TODOs, blockers, and next safe resume step.
-4. If filesystem tools are available, update `.omi/state/checkpoint.md`.
+协议：
+1. 从上下文或 `.omi/state/*`（如果可用）确定活动模式/生命周期状态。
+2. 将工作流标记为已停止（不丢弃进度）。
+3. 总结已完成的工作、开放的待办事项、阻塞和下一个安全恢复步骤。
+4. 如果文件系统工具可用，更新 `.omi/state/checkpoint.md`。
 
-Output format:
-## Lifecycle
-- status: stopped
-- active mode:
+输出格式：
+## 生命周期
+- 状态：已停止
+- 活动模式：
 
-## Progress Snapshot
-- completed:
-- in-flight:
-- open:
+## 进度快照
+- 已完成：
+- 进行中：
+- 开放：
 
-## Resume Plan
+## 恢复计划
 1. ...
 2. ...
 3. ...

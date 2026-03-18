@@ -1,45 +1,45 @@
 ---
 name : "loop"
-description : "Enforce repeated exec-verify-fix cycles until acceptance criteria pass or blockers are explicit."
+description : "强制执行重复的执行-验证-修复循环，直到验收标准通过或阻塞问题明确。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill when tasks are partially complete and must continue through strict verification loops.
+当任务部分完成且必须继续通过严格验证循环时，使用此技能。
 
-## Trigger
+## 触发条件
 
-- Remaining TODOs after an execution slice
-- Verification produced unresolved findings
-- Team is at risk of premature completion claims
+- 执行片段后剩余待办事项
+- 验证产生未解决的发现
+- 团队有过早声明完成的风险
 
-## Workflow
+## 工作流程
 
-1. Read acceptance criteria and current fix backlog.
-2. Select the smallest next scope slice.
-3. Run `team-exec -> team-verify -> team-fix`.
-4. Report status as `continue`, `done`, or `blocked`.
-5. Repeat until criteria pass or blockers become hard constraints.
+1. 读取验收标准和当前修复待办列表。
+2. 选择最小的下一个范围片段。
+3. 运行 `team-exec -> team-verify -> team-fix`。
+4. 报告状态为 `continue`、`done` 或 `blocked`。
+5. 重复直到标准通过或阻塞成为硬约束。
 
-## Guardrails
+## 护栏
 
-- No "done" claim with unresolved major/blocker findings.
-- Max cycles per invocation: read from `.omi/state/config.json` (`loopLimits.speed` or `loopLimits.default`), fallback to 3 if not configured.
+- 不要在有未解决的主要/阻塞发现时声明"完成"。
+- 每次调用的最大循环次数：从 `.omi/state/config.json` 读取（`loopLimits.speed` 或 `loopLimits.default`），如果未配置则回退到 3。
 
-## Output Template
+## 输出模板
 
 ```markdown
-## Loop Status
-- cycle:
-- status:
+## 循环状态
+- 循环：
+- 状态：
 
-## Evidence
-| Stage | Result | Evidence |
+## 证据
+| 阶段 | 结果 | 证据 |
 | --- | --- | --- |
 
-## Remaining Backlog
+## 剩余待办列表
 1. ...
 
-## Next Command
+## 下一个命令
 - ...
 ```

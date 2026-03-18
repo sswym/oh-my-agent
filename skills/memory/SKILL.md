@@ -1,36 +1,36 @@
 ---
 name : "memory"
-description : "Manage durable project memory with MEMORY.md index, topic files, and modular rule packs."
+description : "使用 MEMORY.md 索引、主题文件和模块化规则包管理持久化项目内存。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill to keep long-session memory concise, discoverable, and task-aware.
+使用此技能保持长时间会话内存简洁、可发现和任务感知。
 
-## Trigger
+## 触发条件
 
-- Session is long and context drift appears
-- Team decisions are scattered across chat history
-- New guardrails are needed for sensitive file areas
+- 会话很长并出现上下文漂移
+- 团队决策分散在聊天历史中
+- 敏感文件区域需要新的护栏
 
-## Workflow
+## 工作流程
 
-1. Keep `MEMORY.md` as a compact index.
-2. Store details in `.omi/memory/*.md` topic files.
-3. Maintain rule packs in `.omi/rules/*.md` with frontmatter.
-4. Activate only matching rules (`alwaysApply` or `globs` match).
-5. Report stale entries and propose updates.
+1. 将 `MEMORY.md` 保持为紧凑索引。
+2. 将详细信息存储在 `.omi/memory/*.md` 主题文件中。
+3. 在带有 frontmatter 的 `.omi/rules/*.md` 中维护规则包。
+4. 仅激活匹配的规则（`alwaysApply` 或 `globs` 匹配）。
+5. 报告过时条目并提出更新。
 
-## Output Template
+## 输出模板
 
 ```markdown
-## Memory Audit
+## 内存审计
 - ...
 
-## Active Rules
+## 活动规则
 1. ...
 
-## Actions
+## 操作
 1. ...
 2. ...
 3. ...

@@ -1,45 +1,45 @@
 ---
 name : "autopilot"
-description : "Run autonomous multi-stage execution loops until acceptance criteria pass or blockers are reached."
+description : "运行自主多阶段执行循环，直到验收标准通过或遇到阻塞。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill to keep momentum on complex tasks without manual stage prompting each turn.
+使用此技能在复杂任务上保持动力，而无需每轮手动提示阶段。
 
-## Trigger
+## 触发条件
 
-- Work spans planning, execution, and verification
-- User wants autonomous iterative progress
-- Session can benefit from checkpointed loops
+- 工作跨越规划、执行和验证
+- 用户希望自主迭代进度
+- 会话可以从检查点循环中受益
 
-## Workflow
+## 工作流程
 
-1. Start with `team-plan` and `team-prd`.
-2. Run `team-exec -> team-verify -> team-fix` in loops.
-3. Stop when all acceptance criteria pass, blockers appear, or max cycles are reached.
-4. Update checkpoint summary after each cycle.
-5. End with clear completion status and next action.
+1. 从 `team-plan` 和 `team-prd` 开始。
+2. 在循环中运行 `team-exec -> team-verify -> team-fix`。
+3. 当所有验收标准通过、出现阻塞或达到最大循环次数时停止。
+4. 每个循环后更新检查点摘要。
+5. 以清晰的完成状态和下一步操作结束。
 
-## Guardrails
+## 护栏
 
-- Max cycles: read from `.omi/state/config.json` (`loopLimits.autopilot` or `loopLimits.default`), fallback to 5 if not configured.
-- Do not hide blockers or failed verification.
-- Use `$cancel` or `/omi:stop` for graceful stop.
+- 最大循环次数：从 `.omi/state/config.json` 读取（`loopLimits.autopilot` 或 `loopLimits.default`），如果未配置则回退到 5。
+- 不要隐藏阻塞或失败的验证。
+- 使用 `$cancel` 或 `/omi:stop` 进行优雅停止。
 
-## Output Template
+## 输出模板
 
 ```markdown
-## Mode
+## 模式
 - autopilot
 
-## Cycle Board
-| Cycle | Result | Remaining TODO | Blockers |
+## 循环板
+| 循环 | 结果 | 剩余待办 | 阻塞 |
 | --- | --- | --- | --- |
 
-## Completion
+## 完成
 - ...
 
-## Next Action
+## 后续操作
 - ...
 ```

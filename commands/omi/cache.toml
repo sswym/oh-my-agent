@@ -1,21 +1,21 @@
-description = "Audit prompt-cache stability and recommend fixes."
+description = "审计提示缓存稳定性并推荐修复方案。"
 prompt = """
-Run a cache-focused omi audit.
+运行专注于缓存的 omi 审计。
 
-User context:
+用户上下文：
 $ARGUMENTS
 
-Tasks:
-1. Evaluate prefix stability risks.
-2. Identify volatile instructions or tool changes causing misses.
-3. Recommend concrete fixes to improve cache hit consistency.
+任务：
+1. 评估前缀稳定性风险。
+2. 识别导致缓存未命中的易变指令或工具更改。
+3. 推荐具体修复以提高缓存命中一致性。
 
-Output format:
-## Cache Audit
-- Stability summary:
-- Main risks:
+输出格式：
+## 缓存审计
+- 稳定性摘要：
+- 主要风险：
 
-## Recommended Fixes
+## 推荐修复
 1. ...
 2. ...
 3. ...

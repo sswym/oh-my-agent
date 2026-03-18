@@ -1,39 +1,39 @@
 ---
 name : "deep-init"
-description : "Initialize long-session context with a deep repository map, validation hooks, and risk hotspots."
+description : "使用深度仓库映射、验证钩子和风险热点初始化长时间会话上下文。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill before major work when project structure or constraints are not yet clear.
+在项目结构或约束尚不明确的主要工作之前，使用此技能。
 
-## Trigger
+## 触发条件
 
-- New repository or unfamiliar codebase
-- Large refactor/migration kickoff
-- User asks for deep project analysis before editing
+- 新仓库或不熟悉的代码库
+- 大型重构/迁移启动
+- 用户要求在编辑之前进行深度项目分析
 
-## Workflow
+## 工作流程
 
-1. Scan repository structure and key entry points.
-2. Identify stack, build/test commands, and config surfaces.
-3. Build a responsibility/risk map for major areas.
-4. Capture validation hooks and blocking unknowns.
-5. Recommend the next command (`/omi:intent` or `/omi:team-plan`).
+1. 扫描仓库结构和关键入口点。
+2. 识别技术栈、构建/测试命令和配置表面。
+3. 为主要区域构建职责/风险映射。
+4. 捕获验证钩子和阻塞的未知因素。
+5. 推荐下一个命令（`/omi:intent` 或 `/omi:team-plan`）。
 
-## Output Template
+## 输出模板
 
 ```markdown
-## Deep Init Summary
+## 深度初始化摘要
 - ...
 
-## Project Map
-| Area | Responsibility | Risk | Validation |
+## 项目映射
+| 区域 | 职责 | 风险 | 验证 |
 | --- | --- | --- | --- |
 
-## Unknowns
+## 未知因素
 - ...
 
-## Next Command
+## 下一个命令
 - ...
 ```

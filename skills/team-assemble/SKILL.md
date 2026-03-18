@@ -1,53 +1,53 @@
 ---
 name : "team-assemble"
-description : "Assemble a task-fit Agent Team dynamically, request approval, then execute the staged lifecycle."
+description : "动态组装适合任务的智能体团队，请求批准，然后执行分阶段生命周期。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill when fixed engineering-only teams are not enough and the roster should adapt to task shape.
+当固定的仅工程团队不足且名册应适应任务形状时，使用此技能。
 
-## Trigger
+## 触发条件
 
-- User asks to "do it as a team"
-- Task mixes domains (for example research + implementation + reporting)
-- Team composition and model budget must be explicit before execution
+- 用户要求"作为一个团队来做"
+- 任务混合领域（例如研究 + 实现 + 报告）
+- 团队组成和模型预算必须在执行之前明确
 
-## Workflow
+## 工作流程
 
-1. Analyze task shape (domain, output target, risk posture).
-2. Select domain specialists and format specialists separately.
-3. Spawn parallel research lanes (`omi-researcher` xN) when breadth is high.
-4. Assign decision lane (`omi-consultant` or `omi-architect`) and quality lanes (`omi-reviewer`, `omi-verifier`, `omi-debugger`).
-5. Assign model profile by role:
-   - judgment/gating: `glm-5`
-   - execution-heavy: `glm-4.7`
-   - broad low-risk exploration: `glm-4.7`
-6. Ask approval gate: "Proceed with this team? (yes/no)".
-7. On approval, run the staged pipeline (`team-plan -> team-prd -> team-exec -> team-verify -> team-fix`) with explicit handoffs.
+1. 分析任务形状（领域、输出目标、风险姿态）。
+2. 分别选择领域专家和格式专家。
+3. 当广度高时生成并行研究通道（`omi-researcher` xN）。
+4. 分配决策通道（`omi-consultant` 或 `omi-architect`）和质量通道（`omi-reviewer`、`omi-verifier`、`omi-debugger`）。
+5. 按角色分配模型配置文件：
+   - 判断/门控：`glm-5`
+   - 实现密集型：`glm-4.7`
+   - 广泛的低风险探索：`glm-4.7`
+6. 请求批准门控："继续使用此团队？（yes/no）"。
+7. 获得批准后，运行带有明确交接的分阶段管道（`team-plan -> team-prd -> team-exec -> team-verify -> team-fix`）。
 
-## Output Template
+## 输出模板
 
 ```markdown
-## Team Fit Analysis
+## 团队适应性分析
 - ...
 
-## Proposed Team
-| Role | Agent | Why | Model | Lanes |
+## 提议的团队
+| 角色 | 智能体 | 原因 | 模型 | 通道 |
 | --- | --- | --- | --- | --- |
 
-## Collaboration Protocol
+## 协作协议
 - ...
 
-## Approval Gate
-- approval detected:
-- prompt:
+## 批准门控
+- 检测到批准：
+- 提示：
 
-## Execution Summary (only when approved)
+## 执行摘要（仅在批准时）
 - ...
 ```
 
-## Notes
+## 注意事项
 
-- Keep role assignment minimal and explain why each role exists.
-- Prefer explicit verify/fix triggers over vague quality claims.
+- 保持角色分配最小化并解释每个角色存在的原因。
+- 倾向于明确的验证/修复触发器而不是模糊的质量声明。

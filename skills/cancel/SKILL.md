@@ -1,40 +1,40 @@
 ---
 name : "cancel"
-description : "Gracefully stop active autonomous workflow, preserve progress, and produce a resume-ready handoff."
+description : "优雅地停止活动自主工作流，保留进度，并生成可恢复的交接。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill to halt autonomous or batch modes without losing work context.
+使用此技能停止自主或批处理模式而不丢失工作上下文。
 
-## Trigger
+## 触发条件
 
-- User requests stop/cancel/pause
-- Current loop should be interrupted safely
-- Team needs checkpoint handoff
+- 用户请求停止/取消/暂停
+- 当前循环应安全中断
+- 团队需要检查点交接
 
-## Workflow
+## 工作流程
 
-1. Detect active mode and current stage.
-2. Summarize completed work and in-flight work.
-3. Capture remaining TODOs and blockers.
-4. Produce a minimal resume plan.
-5. Update checkpoint state when possible.
+1. 检测活动模式和当前阶段。
+2. 总结已完成工作和进行中的工作。
+3. 捕获剩余的待办事项和阻塞。
+4. 生成最小的恢复计划。
+5. 尽可能更新检查点状态。
 
-## Output Template
+## 输出模板
 
 ```markdown
-## Lifecycle
-- status: stopped
-- mode:
-- stage:
+## 生命周期
+- 状态：已停止
+- 模式：
+- 阶段：
 
-## Progress
-- completed:
-- in-flight:
-- open:
+## 进度
+- 已完成：
+- 进行中：
+- 开放：
 
-## Resume
+## 恢复
 1. ...
 2. ...
 ```

@@ -1,19 +1,19 @@
 ---
 name : "mode"
-description : "Inspect or switch omi operating mode/profile for speed, depth, autonomy, or strict quality gates."
+description : "检查或切换 omi 操作模式/配置文件以调整速度、深度、自主性或严格质量门控。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill to control operating posture before or during long tasks.
+使用此技能在长时间任务之前或期间控制操作姿态。
 
-## Trigger
+## 触发条件
 
-- User asks to prioritize speed vs quality
-- Team needs autonomous or strict-gate behavior
-- Session requires explicit mode switch
+- 用户要求优先考虑速度与质量
+- 团队需要自主或严格门控行为
+- 会话需要显式模式切换
 
-## Supported Modes
+## 支持的模式
 
 - `balanced`
 - `speed`
@@ -22,24 +22,24 @@ Use this skill to control operating posture before or during long tasks.
 - `ralph`
 - `ultrawork`
 
-## Workflow
+## 工作流程
 
-1. Identify requested mode or infer default (`balanced`).
-2. Explain model and verification posture for that mode.
-3. Persist/update mode state when filesystem tools are available.
-4. Recommend next command based on selected mode.
+1. 识别请求的模式或推断默认值（`balanced`）。
+2. 解释该模式的模型和验证姿态。
+3. 当文件系统工具可用时，持久化/更新模式状态。
+4. 根据所选模式推荐下一个命令。
 
-## Output Template
+## 输出模板
 
 ```markdown
-## Mode
-- requested:
-- applied:
+## 模式
+- 请求：
+- 已应用：
 
-## Profile
-| Setting | Value |
+## 配置文件
+| 设置 | 值 |
 | --- | --- |
 
-## Next Command
+## 下一个命令
 - ...
 ```

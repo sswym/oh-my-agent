@@ -1,34 +1,34 @@
-description = "Run deep repository initialization to create durable project-map context for long sessions."
+description = "运行深度仓库初始化，为长时间会话创建持久的项目映射上下文。"
 prompt = """
-Run omi `deep-init`.
+运行 omi `deep-init`。
 
-Objective:
+目标：
 $ARGUMENTS
 
-Protocol:
-1. Scan repository structure, entry points, build/test commands, and key config files.
-2. Summarize architecture boundaries and high-risk zones.
-3. Build a project map with modules, responsibilities, and dependency hotspots.
-4. Record validation commands and known constraints before coding.
-5. Do not implement features in this step unless explicitly asked.
-6. If filesystem tools are available, create/update:
+协议：
+1. 扫描仓库结构、入口点、构建/测试命令和关键配置文件。
+2. 总结架构边界和高风险区域。
+3. 构建包含模块、职责和依赖热点的项目映射。
+4. 在编码之前记录验证命令和已知约束。
+5. 除非明确要求，否则在此步骤中不实现功能。
+6. 如果文件系统工具可用，创建/更新：
    - `.omi/state/deep-init.md`
    - `.omi/state/project-map.md`
    - `.omi/state/validation.md`
 
-Output format:
-## Deep Init Summary
-- repository type:
-- active stack:
-- key entry points:
+输出格式：
+## 深度初始化摘要
+- 仓库类型：
+- 活动技术栈：
+- 关键入口点：
 
-## Project Map
-| Area | Responsibility | Risk | Validation Hook |
+## 项目映射
+| 区域 | 职责 | 风险 | 验证钩子 |
 | --- | --- | --- | --- |
 
-## Guardrails
+## 护栏
 - ...
 
-## Recommended Next Command
-- `/omi:intent` or `/omi:team-plan`
+## 建议的下一个命令
+- `/omi:intent` 或 `/omi:team-plan`
 """

@@ -1,32 +1,32 @@
-description = "Initialize a persistent omi workflow lifecycle and start staged execution."
+description = "初始化持久化的 omi 工作流生命周期并开始分阶段执行。"
 prompt = """
-Launch omi workflow lifecycle.
+启动 omi 工作流生命周期。
 
-Task:
+任务：
 $ARGUMENTS
 
-Launch protocol:
-1. Initialize lifecycle metadata (mode, objective, acceptance criteria, owner assumptions).
-2. If filesystem tools are available, create/update:
+启动协议：
+1. 初始化生命周期元数据（模式、目标、验收标准、所有者假设）。
+2. 如果文件系统工具可用，创建/更新：
    - `.omi/state/workflow.md`
    - `.omi/state/checkpoint.md`
-   - `.omi/state/hud.json` (create default `visibility=normal` only if missing)
-3. Run `team-plan` then `team-prd`.
-4. Start first execution slice (`team-exec`) only when scope is clear.
-5. Report current stage and resume command.
+   - `.omi/state/hud.json`（仅在缺失时创建默认 `visibility=normal`）
+3. 运行 `team-plan` 然后 `team-prd`。
+4. 仅在范围明确时启动第一个执行片段（`team-exec`）。
+5. 报告当前阶段和恢复命令。
 
-Output format:
-## Lifecycle
-- status: launched
-- active mode:
-- current stage:
+输出格式：
+## 生命周期
+- 状态：已启动
+- 活动模式：
+- 当前阶段：
 
-## Initialized State
+## 已初始化状态
 - ...
 
-## First Execution Slice
+## 第一个执行片段
 - ...
 
-## Resume
-- next command:
+## 恢复
+- 下一个命令：
 """

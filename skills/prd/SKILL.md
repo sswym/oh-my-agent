@@ -1,42 +1,42 @@
 ---
 name : "prd"
-description : "Convert a request into PRD-quality scope, measurable acceptance criteria, and delivery constraints."
+description : "将请求转换为 PRD 级别的范围、可衡量的验收标准和交付约束。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill to lock scope before implementation starts.
+在实现开始之前使用此技能锁定范围。
 
-## Trigger
+## 触发条件
 
-- Requirements are ambiguous or too broad
-- Team needs measurable done criteria
-- Scope creep risk is high
+- 需求模糊或过于宽泛
+- 团队需要可衡量的完成标准
+- 范围蔓延风险很高
 
-## Workflow
+## 工作流程
 
-1. Write a concise problem statement.
-2. Define in-scope and explicit non-goals.
-3. Define acceptance criteria with evidence requirements.
-4. Capture constraints and dependencies.
-5. Produce handoff notes for execution and verification.
+1. 编写简洁的问题陈述。
+2. 定义范围内的目标和明确的非目标。
+3. 定义带有证据要求的验收标准。
+4. 捕获约束和依赖。
+5. 为执行和验证生成交接说明。
 
-## Output Template
+## 输出模板
 
 ```markdown
-## Problem Statement
+## 问题陈述
 - ...
 
-## Scope / Non-goals
+## 范围 / 非目标
 - ...
 
-## Acceptance Criteria
-| Criterion | Evidence Needed | Owner |
+## 验收标准
+| 标准 | 所需证据 | 负责人 |
 | --- | --- | --- |
 
-## Constraints
+## 约束
 - ...
 
-## Handoff
+## 交接
 - ...
 ```

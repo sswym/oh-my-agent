@@ -1,23 +1,23 @@
-description = "Inspect or set omi operating mode/profile (balanced, speed, deep, autopilot, ralph, ultrawork)."
+description = "检查或设置 omi 操作模式/配置文件（balanced、speed、deep、autopilot、ralph、ultrawork）。"
 prompt = """
-Run omi mode manager.
+运行 omi 模式管理器。
 
-Input:
+输入：
 $ARGUMENTS
 
-Mode behavior:
-1. If no mode is provided, show current mode and profile table.
-2. If mode is provided, validate against:
+模式行为：
+1. 如果未提供模式，显示当前模式和配置文件表。
+2. 如果提供了模式，验证以下选项：
    - `balanced`
    - `speed`
    - `deep`
    - `autopilot`
    - `ralph`
    - `ultrawork`
-3. Produce profile settings for planning depth, execution pace, and verification strictness.
-4. If filesystem tools are available, write/update `.omi/state/mode.json`.
+3. 生成规划深度、执行速度和验证严格性的配置文件设置。
+4. 如果文件系统工具可用，写入/更新 `.omi/state/mode.json`。
 
-Suggested `mode.json` shape:
+建议的 `mode.json` 格式：
 {
   "mode": "<selected>",
   "planning_model": "glm-5",
@@ -26,16 +26,16 @@ Suggested `mode.json` shape:
   "max_autonomous_cycles": 5
 }
 
-Output format:
-## Mode Status
-- current:
-- requested:
-- applied:
+输出格式：
+## 模式状态
+- 当前：
+- 请求：
+- 已应用：
 
-## Profile Settings
-| Setting | Value |
+## 配置文件设置
+| 设置 | 值 |
 | --- | --- |
 
-## Recommended Next Command
+## 建议的下一个命令
 - ...
 """

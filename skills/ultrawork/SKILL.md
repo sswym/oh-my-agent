@@ -1,39 +1,39 @@
 ---
 name : "ultrawork"
-description : "Deliver many independent tasks quickly with shard-based execution and periodic quality gates."
+description : "使用基于分片的执行和周期性质量门控快速交付许多独立任务。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill for throughput-heavy work: many small or moderately independent tasks.
+对于高吞吐量的工作使用此技能：许多小型或适度独立的任务。
 
-## Trigger
+## 触发条件
 
-- Backlog contains many parallelizable items
-- Speed matters but basic quality gates must remain
-- User asks for batch execution mode
+- 待办列表包含许多可并行项目
+- 速度重要但基本质量门控必须保持
+- 用户要求批处理执行模式
 
-## Workflow
+## 工作流程
 
-1. Split backlog into shards by dependency and risk.
-2. Execute shards in short cycles using implementation-focused agents.
-3. Run periodic review gates after each shard batch.
-4. Track unresolved shard-level risks.
-5. Produce a batched completion and carry-over summary.
+1. 按依赖和风险将待办列表拆分为分片。
+2. 使用专注于实现的智能体在短循环中执行分片。
+3. 在每个分片批次后运行周期性审查门控。
+4. 跟踪未解决的分片级风险。
+5. 生成批处理完成和结转摘要。
 
-## Output Template
+## 输出模板
 
 ```markdown
-## Mode
+## 模式
 - ultrawork
 
-## Shard Board
-| Shard | Scope | Status | Risk | Next Step |
+## 分片板
+| 分片 | 范围 | 状态 | 风险 | 下一步 |
 | --- | --- | --- | --- | --- |
 
-## Batch Validation
+## 批处理验证
 - ...
 
-## Carry-over
+## 结转
 - ...
 ```

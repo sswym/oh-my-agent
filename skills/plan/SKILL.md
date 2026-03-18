@@ -1,48 +1,48 @@
 ---
 name : "plan"
-description : "Create a phased implementation plan with risks, dependencies, and validation checkpoints."
+description : "创建带有风险、依赖关系和验证检查点的分阶段实现计划。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill when the request is non-trivial and should be planned before editing code.
+当请求非平凡且应在编辑代码之前进行规划时，使用此技能。
 
-## Trigger
+## 触发条件
 
-- User asks for strategy, roadmap, or migration plan
-- Scope touches multiple files or subsystems
-- Work needs sequencing or parallelization decisions
+- 用户要求策略、路线图或迁移计划
+- 范围涉及多个文件或子系统
+- 工作需要排序或并行化决策
 
-## Workflow
+## 工作流程
 
-1. Restate goals, constraints, and acceptance criteria.
-2. Inspect only the repository areas required for planning.
-3. Break work into phases and atomic tasks.
-4. Mark dependencies and parallelizable tasks.
-5. Add validation checkpoints and rollback notes.
+1. 重述目标、约束和验收标准。
+2. 仅检查规划所需的仓库区域。
+3. 将工作分解为阶段和原子任务。
+4. 标记依赖关系和可并行任务。
+5. 添加验证检查点和回滚说明。
 
-## Output Template
+## 输出模板
 
 ```markdown
-## Goal
+## 目标
 - ...
 
-## Phase Plan
-1. Phase 1 - ...
-2. Phase 2 - ...
+## 阶段计划
+1. 阶段 1 - ...
+2. 阶段 2 - ...
 
-## Task Breakdown
+## 任务分解
 1. ...
 2. ...
 
-## Risks
+## 风险
 - ...
 
-## Validation
+## 验证
 - ...
 ```
 
-## Notes
+## 注意事项
 
-- Delegate architecture tradeoffs to `omi-architect` when needed.
-- Keep plans executable and testable, not abstract.
+- 需要时将架构权衡委派给 `omi-architect`。
+- 保持计划可执行和可测试，而不是抽象的。

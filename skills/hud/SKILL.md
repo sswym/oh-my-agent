@@ -1,37 +1,37 @@
 ---
 name : "hud"
-description : "Control omi visual HUD profile and keep status output readable in normal, compact, or hidden mode."
+description : "控制 omi 可视化 HUD 配置文件，并在正常、紧凑或隐藏模式下保持状态输出可读。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill to improve status readability for long sessions and different terminal densities.
+使用此技能改善长时间会话和不同终端密度的状态可读性。
 
-## Trigger
+## 触发条件
 
-- User asks for better visual status output
-- Team needs compact updates in narrow terminals
-- User wants to hide/show status visuals quickly
+- 用户要求更好的可视化状态输出
+- 团队需要在窄终端中进行紧凑更新
+- 用户想要快速隐藏/显示状态可视化
 
-## Workflow
+## 工作流程
 
-1. Identify requested visibility profile (`normal`, `compact`, `hidden`).
-2. Update/persist `.omi/state/hud.json` when filesystem tools are available.
-3. Return a HUD preview line matching the selected profile.
-4. Recommend `/omi:status` as verification.
+1. 识别请求的可见性配置文件（`normal`、`compact`、`hidden`）。
+2. 当文件系统工具可用时，更新/持久化 `.omi/state/hud.json`。
+3. 返回与所选配置文件匹配的 HUD 预览行。
+4. 推荐 `/omi:status` 作为验证。
 
-## Output Template
+## 输出模板
 
 ```markdown
-## HUD Profile
-- requested:
-- applied:
+## HUD 配置文件
+- 请求：
+- 已应用：
 
-## Preview
+## 预览
 ~~~text
 [omi][MODE ...][STAGE ...][TASKS ...][RISKS ...][NEXT ...]
 ~~~
 
-## Next Command
+## 下一个命令
 - /omi:status
 ```

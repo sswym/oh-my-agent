@@ -1,41 +1,41 @@
-description = "Run omi diagnostics for extension readiness, workflow state integrity, and multi-agent safety."
+description = "运行 omi 诊断，检查扩展就绪性、工作流状态完整性和多智能体安全性。"
 prompt = """
-Run omi doctor diagnostics.
+运行 omi 医生诊断。
 
-Input:
+输入：
 $ARGUMENTS
 
-Supported scopes:
-- default (or `status`): quick extension health check
-- `team`: multi-agent/team-pipeline readiness diagnostics
-- `hooks`: hook-policy safety and trigger-health diagnostics
+支持的范围：
+- 默认（或 `status`）：快速扩展健康检查
+- `team`：多智能体/团队管道就绪性诊断
+- `hooks`：钩子策略安全性和触发健康诊断
 
-Diagnostic protocol:
-1. Detect requested scope and run matching checks.
-2. Verify extension surface integrity:
-   - key directories (`agents`, `commands/omi`, `skills`, `context`)
-   - key manifest/context files (`settings.json`, `context/omi-core.md`)
-3. Verify command-skill readiness for core flows (`team`, `intent`, `loop`, `rules`, `memory`, `hooks`, `reasoning`, `approval`).
-4. Check state artifacts and drift risks under `.omi/state/` when available.
-5. Detect common failure patterns:
-   - extension not loaded in current session
-   - command discovery mismatch
-   - stale/missing state files
-   - hook safety policy gaps for autonomous loops
-6. Produce concrete remediation actions in priority order.
-7. If filesystem tools are available, write/update `.omi/state/doctor.md`.
+诊断协议：
+1. 检测请求的范围并运行匹配的检查。
+2. 验证扩展表面完整性：
+   - 关键目录（`agents`、`commands/omi`、`skills`、`context`）
+   - 关键清单/上下文文件（`settings.json`、`context/omi-core.md`）
+3. 验证核心流程的命令-技能就绪性（`team`、`intent`、`loop`、`rules`、`memory`、`hooks`、`reasoning`、`approval`）。
+4. 检查 `.omi/state/` 下的状态工件和漂移风险（如果可用）。
+5. 检测常见失败模式：
+   - 扩展未在当前会话中加载
+   - 命令发现不匹配
+   - 过时/缺失的状态文件
+   - 自主循环的钩子安全策略缺口
+6. 按优先级顺序生成具体的修复操作。
+7. 如果文件系统工具可用，写入/更新 `.omi/state/doctor.md`。
 
-Output format:
-## Doctor Result
-- scope:
-- overall: pass | warn | fail
-- ready_for_autonomy: yes | no
+输出格式：
+## 医生结果
+- 范围：
+- 总体：通过 | 警告 | 失败
+- 自主就绪：是 | 否
 
-## Findings
-| Severity | Area | Finding | Action |
+## 发现
+| 严重程度 | 区域 | 发现 | 操作 |
 | --- | --- | --- | --- |
 
-## Recommended Next Command
+## 建议的下一个命令
 1. ...
 2. ...
 """

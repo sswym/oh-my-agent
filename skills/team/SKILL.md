@@ -1,49 +1,49 @@
 ---
 name : "team"
-description : "Coordinate the full omi stage pipeline across sub-agents for complex delivery (plan -> prd -> exec -> verify -> fix)."
+description : "在子智能体之间协调完整的 omi 阶段管道，用于复杂交付（plan -> prd -> exec -> verify -> fix）。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill for complex work that benefits from role-based delegation.
+对于受益于基于角色委派的复杂工作，使用此技能。
 
-## Trigger
+## 触发条件
 
-- Task spans architecture, implementation, and verification
-- Multiple milestones are required
-- User requests coordinated multi-agent execution
+- 任务跨越架构、实现和验证
+- 需要多个里程碑
+- 用户请求协调的多智能体执行
 
-## Workflow
+## 工作流程
 
-1. Run `team-plan` with `omi-planner` and `omi-architect`.
-2. Run `team-prd` with `omi-product` to lock acceptance criteria.
-3. Run `team-exec` with `omi-executor`.
-4. Run `team-verify` with `omi-reviewer` and `omi-verifier`.
-5. If verify fails, run `team-fix` with `omi-debugger` and `omi-executor`.
-6. Repeat steps 3-5 until acceptance passes or blockers are explicit.
-7. Merge all stage outputs into one status report.
+1. 与 `omi-planner` 和 `omi-architect` 一起运行 `team-plan`。
+2. 与 `omi-product` 一起运行 `team-prd` 以锁定验收标准。
+3. 与 `omi-executor` 一起运行 `team-exec`。
+4. 与 `omi-reviewer` 和 `omi-verifier` 一起运行 `team-verify`。
+5. 如果验证失败，与 `omi-debugger` 和 `omi-executor` 一起运行 `team-fix`。
+6. 重复步骤 3-5 直到验收通过或阻塞问题明确。
+7. 将所有阶段输出合并为一个状态报告。
 
-## Output Template
+## 输出模板
 
 ```markdown
-## Team Plan
+## 团队计划
 - ...
 
-## Stage Log
+## 阶段日志
 - team-plan: ...
 - team-prd: ...
 - team-exec: ...
 - team-verify: ...
 - team-fix: ...
 
-## Final Result
+## 最终结果
 - ...
 
-## Open Risks
+## 开放风险
 - ...
 ```
 
-## Notes
+## 注意事项
 
-- Keep handoffs short and structured.
-- Avoid duplicate file edits across agents at the same time.
+- 保持交接简短且结构化。
+- 避免在不同智能体之间同时进行重复的文件编辑。

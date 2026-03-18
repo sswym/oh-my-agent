@@ -1,31 +1,31 @@
-description = "Stage 3/5: Implement approved plan slices with controlled scope and validation notes."
+description = "阶段 3/5：实现经过批准的计划片段，具有受控的范围和验证说明。"
 prompt = """
-Run omi `team-exec`.
+运行 omi `team-exec`。
 
-Task:
+任务：
 $ARGUMENTS
 
-Protocol:
-1. Confirm current accepted scope from `team-prd`.
-2. Delegate implementation to `omi-executor`.
-3. Keep each execution slice small and reviewable.
-4. Record changed files and rationale.
-5. Include checks/tests performed for this slice.
+协议：
+1. 从 `team-prd` 确认当前接受的范围。
+2. 将实现委派给 `omi-executor`。
+3. 保持每个执行片段小且可审查。
+4. 记录更改的文件和理由。
+5. 包含为此片段执行的检查/测试。
 
-Output format:
-## Stage
+输出格式：
+## 阶段
 - team-exec
 
-## Scope Slice
+## 范围片段
 - ...
 
-## Implementation Log
-| Change | File(s) | Reason |
+## 实现日志
+| 更改 | 文件 | 原因 |
 | --- | --- | --- |
 
-## Validation Signals
+## 验证信号
 - ...
 
-## Ready For team-verify
+## 准备进入 team-verify
 - ...
 """

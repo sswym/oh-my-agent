@@ -1,65 +1,65 @@
-description = "Stage 0/5: Dynamically assemble a task-fit agent team with approval gating and model-aware role assignment."
+description = "阶段 0/5：动态组装适合任务的智能体团队，带有批准门控和模型感知的角色分配。"
 prompt = """
-Run omi `team-assemble`.
+运行 omi `team-assemble`。
 
-Task:
+任务：
 $ARGUMENTS
 
-Protocol:
-1. Analyze task shape:
-   - domain (engineering/research/analysis/content/ops/hybrid)
-   - output target (code/report/plan/presentation)
-   - risk and verification needs
-2. Assemble two role groups:
-   - domain specialists (problem-space experts)
-   - format specialists (output-quality experts)
-3. Build role lanes from omi agents:
-   - orchestration lane: `omi-director`
-   - exploration lane: `omi-researcher` (spawn multiple lanes when breadth is high)
-   - decision lane: `omi-consultant` or `omi-architect`
-   - execution lane: `omi-executor` when implementation is required
-   - quality lane: `omi-reviewer`, `omi-verifier`, `omi-debugger`
-   - editorial lane: `omi-editor` for final packaging
-4. Assign model profiles by lane:
-   - judgment and acceptance gates -> `glm-5`
-   - implementation-heavy execution -> `glm-4.7`
-   - broad low-risk exploration -> `glm-4.7` (upgrade to `glm-5` if depth is critical)
-5. Define collaboration protocol:
-   - explicit message flow between lanes
-   - trigger conditions for verify/fix loops
-   - fallback path when evidence conflicts or execution fails
-6. Confirmation gate:
-   - If input includes explicit approval tokens (`approve`, `approved`, `yes`, `go`, `run`), proceed to execution.
-   - Otherwise stop after team proposal and ask: "Proceed with this team? (yes/no)"
-7. Approved execution path:
-   - Run `team-plan -> team-prd -> team-exec -> team-verify -> team-fix`.
-   - Repeat `team-exec -> team-verify -> team-fix` until criteria pass or blockers are explicit.
-8. If filesystem tools are available, write/update:
+协议：
+1. 分析任务形状：
+   - 领域（工程/研究/分析/内容/运营/混合）
+   - 输出目标（代码/报告/计划/演示）
+   - 风险和验证需求
+2. 组装两个角色组：
+   - 领域专家（问题空间专家）
+   - 格式专家（输出质量专家）
+3. 从 omi 智能体构建角色通道：
+   - 编排通道：`omi-director`
+   - 探索通道：`omi-researcher`（当广度高时生成多个通道）
+   - 决策通道：`omi-consultant` 或 `omi-architect`
+   - 执行通道：`omi-executor`（当需要实现时）
+   - 质量通道：`omi-reviewer`、`omi-verifier`、`omi-debugger`
+   - 编辑通道：`omi-editor`（用于最终打包）
+4. 按通道分配模型配置文件：
+   - 判断和验收门控 -> `glm-5`
+   - 实现密集型执行 -> `glm-4.7`
+   - 广泛的低风险探索 -> `glm-4.7`（如果深度关键则升级到 `glm-5`）
+5. 定义协作协议：
+   - 通道之间的明确消息流
+   - 验证/修复循环的触发条件
+   - 当证据冲突或执行失败时的回退路径
+6. 确认门控：
+   - 如果输入包含明确的批准令牌（`approve`、`approved`、`yes`、`go`、`run`），继续执行。
+   - 否则在团队提议后停止并询问："继续使用此团队？（yes/no）"
+7. 批准的执行路径：
+   - 运行 `team-plan -> team-prd -> team-exec -> team-verify -> team-fix`。
+   - 重复 `team-exec -> team-verify -> team-fix` 直到标准通过或阻塞问题明确。
+8. 如果文件系统工具可用，写入/更新：
    - `.omi/state/team-assembly.md`
    - `.omi/state/workflow.md`
 
-Output format:
-## Team Fit Analysis
-- task shape:
-- required expertise:
-- output target:
-- risk posture:
+输出格式：
+## 团队适应性分析
+- 任务形状：
+- 所需专业知识：
+- 输出目标：
+- 风险姿态：
 
-## Proposed Team
-| Role | Agent | Why This Role | Model Profile | Lanes |
+## 提议的团队
+| 角色 | 智能体 | 为什么选择此角色 | 模型配置文件 | 通道 |
 | --- | --- | --- | --- | --- |
 
-## Collaboration Protocol
-- handoff graph:
-- verify/fix trigger:
-- conflict resolution:
+## 协作协议
+- 交接图：
+- 验证/修复触发器：
+- 冲突解决：
 
-## Approval Gate
-- approval detected: yes/no
-- confirmation prompt: Proceed with this team? (yes/no)
+## 批准门控
+- 检测到批准：是/否
+- 确认提示：继续使用此团队？（yes/no）
 
-## Execution Summary (only when approved)
-- stage status:
-- key outcomes:
-- open blockers:
+## 执行摘要（仅在批准时）
+- 阶段状态：
+- 关键结果：
+- 开放阻塞：
 """

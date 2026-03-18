@@ -1,43 +1,43 @@
 ---
 name : "reasoning"
-description : "Control omi reasoning effort level to balance depth, rigor, latency, and token cost."
+description : "控制 omi 推理努力水平以平衡深度、严谨性、延迟和令牌成本。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill to set an explicit reasoning posture before planning, execution, or verification-heavy turns.
+使用此技能在规划、执行或重度验证轮次之前设置显式推理姿态。
 
-## Trigger
+## 触发条件
 
-- User asks for faster vs deeper reasoning
-- Session needs tighter quality gates or lower latency
-- Team wants predictable planning/verification effort across stages
+- 用户要求更快或更深的推理
+- 会话需要更严格的质量门控或更低的延迟
+- 团队希望在各个阶段有可预测的规划/验证努力
 
-## Supported Effort Levels
+## 支持的努力水平
 
 - `low`
 - `medium`
 - `high`
 - `xhigh`
 
-## Workflow
+## 工作流程
 
-1. Identify requested effort or infer `medium` as default.
-2. Explain impact on planning depth, verification strictness, and cost/latency.
-3. Persist/update `.omi/state/reasoning.json` when filesystem tools are available.
-4. Recommend a next command (`/omi:mode`, `/omi:team`, or `/omi:loop`) based on posture.
+1. 识别请求的努力或推断 `medium` 作为默认值。
+2. 解释对规划深度、验证严格性和成本/延迟的影响。
+3. 当文件系统工具可用时，持久化/更新 `.omi/state/reasoning.json`。
+4. 根据姿态推荐下一个命令（`/omi:mode`、`/omi:team` 或 `/omi:loop`）。
 
-## Output Template
+## 输出模板
 
 ```markdown
-## Reasoning
-- requested:
-- applied:
+## 推理
+- 请求：
+- 已应用：
 
-## Profile
-| Dimension | Value |
+## 配置文件
+| 维度 | 值 |
 | --- | --- |
 
-## Next Command
+## 下一个命令
 - ...
 ```

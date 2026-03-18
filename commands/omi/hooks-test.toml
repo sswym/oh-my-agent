@@ -1,44 +1,44 @@
-description = "Dry-run omi hook pipeline against simulated event sequences and report efficiency."
+description = "对模拟事件序列运行 omi 钩子管道的试运行并报告效率。"
 prompt = """
-Run omi hook dry-run test.
+运行 omi 钩子试运行测试。
 
-Scenario:
+场景：
 $ARGUMENTS
 
-Test protocol:
-1. Select or infer event sequence (default):
+测试协议：
+1. 选择或推断事件序列（默认）：
    - `session-start`
    - `stage-transition`
    - `pre-verify`
    - `post-verify`
    - `checkpoint-save`
-2. Evaluate trigger firing order by lane (`P0 -> P1 -> P2`).
-3. Simulate derived signals:
-   - `context-drift` when summary entropy increases
-   - `loop-stall` when same blocker repeats
-   - `risk-spike` when failure density grows
-4. Record skip reasons (debounce, cooldown, disabled profile, worker-session safety).
-5. Estimate hook overhead and value:
-   - estimated time spent
-   - estimated redundant-loop reduction
-   - estimated token savings from early drift/blocker detection
-6. If filesystem tools are available, write/update `.omi/state/hooks-last-test.md`.
+2. 按通道评估触发器触发顺序（`P0 -> P1 -> P2`）。
+3. 模拟派生信号：
+   - 当摘要熵增加时的 `context-drift`
+   - 当相同阻塞重复时的 `loop-stall`
+   - 当失败密度增长时的 `risk-spike`
+4. 记录跳过原因（去抖动、冷却、禁用的配置文件、工作会话安全）。
+5. 估计钩子开销和价值：
+   - 估计花费的时间
+   - 估计的冗余循环减少
+   - 从早期漂移/阻塞检测中估计的令牌节省
+6. 如果文件系统工具可用，写入/更新 `.omi/state/hooks-last-test.md`。
 
-Output format:
-## Dry-Run Summary
-- profile:
-- sequence:
-- hooks fired:
-- hooks skipped:
+输出格式：
+## 试运行摘要
+- 配置文件：
+- 序列：
+- 已触发钩子：
+- 已跳过钩子：
 
-## Event Trace
-| Step | Event | Fired Hooks | Skipped Hooks | Notes |
+## 事件跟踪
+| 步骤 | 事件 | 已触发钩子 | 已跳过钩子 | 说明 |
 | --- | --- | --- | --- | --- |
 
-## Efficiency Estimate
-| Metric | Value | Comment |
+## 效率估计
+| 指标 | 值 | 注释 |
 | --- | --- | --- |
 
-## Next Command
+## 下一个命令
 - ...
 """

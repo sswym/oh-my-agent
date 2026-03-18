@@ -1,44 +1,44 @@
 ---
 name : "context-optimize"
-description : "Improve context efficiency and cache stability for long or complex sessions."
+description : "提高长时间或复杂会话的上下文效率和缓存稳定性。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill when context is growing quickly or cache consistency drops.
+当上下文快速增长或缓存一致性下降时，使用此技能。
 
-## Trigger
+## 触发条件
 
-- Conversation becomes long and repetitive
-- The model loses thread coherence
-- Frequent prompt restarts or unstable behavior appears
+- 对话变得冗长且重复
+- 模型失去线程连贯性
+- 出现频繁的提示重启或不稳定行为
 
-## Workflow
+## 工作流程
 
-1. Identify repeated, stale, or low-value context.
-2. Detect likely cache breakers (instruction churn, unstable prefixes).
-3. Propose cache-safe compaction and message hygiene rules.
-4. Produce an actionable operating checklist for next turns.
+1. 识别重复、过时或低价值的上下文。
+2. 检测可能的缓存破坏者（指令变更、不稳定的前缀）。
+3. 提出缓存安全的压缩和消息卫生规则。
+4. 为后续轮次生成可操作的操作清单。
 
-## Output Template
+## 输出模板
 
 ```markdown
-## Context Health
+## 上下文健康状况
 - ...
 
-## Cache Risks
+## 缓存风险
 - ...
 
-## Optimization Actions
+## 优化操作
 1. ...
 2. ...
 3. ...
 
-## Session Rules
+## 会话规则
 - ...
 ```
 
-## Notes
+## 注意事项
 
-- Keep stable instructions unchanged during a session.
-- Prefer summaries over re-sending raw large blocks.
+- 在会话期间保持稳定指令不变。
+- 倾向于使用摘要而不是重新发送原始大块内容。

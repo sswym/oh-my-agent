@@ -1,36 +1,36 @@
-description = "Enforce execution/verify/fix loops until acceptance criteria pass or blockers are explicit."
+description = "强制执行执行/验证/修复循环，直到验收标准通过或阻塞问题明确。"
 prompt = """
-Run omi `loop` enforcement.
+运行 omi `loop` 强制执行。
 
-Context:
+上下文：
 $ARGUMENTS
 
-Protocol:
-1. Read current acceptance criteria and open backlog from prior stage outputs.
-2. Build the next smallest cycle scope.
-3. Execute one strict cycle: `team-exec -> team-verify -> team-fix` (fix only if verify fails).
-4. Never declare done when unresolved blocker or major items remain.
-5. Stop only when:
-   - all criteria pass (done),
-   - hard blocker exists (blocked),
-   - max cycles reached (escalate).
-6. Max cycles: read from `.omi/state/config.json` (`loopLimits.speed` or `loopLimits.default`), fallback to 3 if not configured.
-7. If filesystem tools are available, update `.omi/state/workflow.md` and `.omi/state/checkpoint.md`.
+协议：
+1. 从前一阶段的输出中读取当前验收标准和开放的待办列表。
+2. 构建下一个最小的循环范围。
+3. 执行一个严格的循环：`team-exec -> team-verify -> team-fix`（仅在验证失败时修复）。
+4. 当存在未解决的阻塞或主要项目时，不要声明完成。
+5. 仅在以下情况下停止：
+   - 所有标准通过（完成），
+   - 存在硬阻塞（被阻塞），
+   - 达到最大循环次数（升级）。
+6. 最大循环次数：从 `.omi/state/config.json` 读取（`loopLimits.speed` 或 `loopLimits.default`），如果未配置则回退到 3。
+7. 如果文件系统工具可用，更新 `.omi/state/workflow.md` 和 `.omi/state/checkpoint.md`。
 
-Output format:
-## Loop Status
-- cycle:
-- status: continue / done / blocked
-- remaining blockers:
+输出格式：
+## 循环状态
+- 循环：
+- 状态：继续 / 完成 / 被阻塞
+- 剩余阻塞：
 
-## Cycle Evidence
-| Stage | Result | Evidence | Next |
+## 循环证据
+| 阶段 | 结果 | 证据 | 下一步 |
 | --- | --- | --- | --- |
 
-## Remaining Backlog
+## 剩余待办列表
 1. ...
 2. ...
 
-## Next Command
+## 下一个命令
 - ...
 """

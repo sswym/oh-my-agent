@@ -1,26 +1,26 @@
 ---
 name : "rules"
-description : "Inject conditional rule packs (tests, migration, security, docs, perf) based on task signals."
+description : "根据任务信号注入条件性规则包（测试、迁移、安全、文档、性能）。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill to activate task-specific guardrails without bloating the default prompt.
+使用此技能激活特定任务的护栏而不会使默认提示膨胀。
 
-## Trigger
+## 触发条件
 
-- Task touches sensitive surfaces (auth, migrations, contracts)
-- Change type requires mandatory checks (tests/docs/perf)
-- Team wants explicit policy activation before coding
+- 任务触及敏感表面（认证、迁移、合约）
+- 更改类型需要强制检查（测试/文档/性能）
+- 团队希望在编码之前显式激活策略
 
-## Workflow
+## 工作流程
 
-1. Detect triggers from request text and file-scope hints.
-2. Activate matching rule packs only.
-3. Explain what each active rule enforces.
-4. Recommend next command with the active rule set.
+1. 从请求文本和文件范围提示中检测触发器。
+2. 仅激活匹配的规则包。
+3. 解释每个活动规则强制执行的内容。
+4. 使用活动规则集推荐下一个命令。
 
-## Rule Packs
+## 规则包
 
 - `tests-required`
 - `migration-safety`
@@ -28,19 +28,19 @@ Use this skill to activate task-specific guardrails without bloating the default
 - `docs-sync`
 - `perf-watch`
 
-## Output Template
+## 输出模板
 
 ```markdown
-## Trigger Detection
-| Trigger | Matched | Evidence |
+## 触发器检测
+| 触发器 | 已匹配 | 证据 |
 | --- | --- | --- |
 
-## Active Rules
+## 活动规则
 1. ...
 
-## Enforced Behavior
+## 强制执行行为
 - ...
 
-## Next Command
+## 下一个命令
 - ...
 ```

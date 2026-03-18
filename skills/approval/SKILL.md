@@ -1,41 +1,41 @@
 ---
 name : "approval"
-description : "Set omi approval posture (`suggest`, `auto`, `full-auto`) with explicit risk guardrails."
+description : "设置 omi 批准姿态（`suggest`、`auto`、`full-auto`）并带有明确的风险护栏。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill to control how aggressively omi runs autonomous actions versus asking for confirmation.
+使用此技能控制 omi 运行自主操作的积极程度与要求确认之间的平衡。
 
-## Trigger
+## 触发条件
 
-- User asks to reduce confirmation friction
-- Autonomous mode is too conservative or too risky
-- Team needs explicit approval policy before long runs
+- 用户要求减少确认摩擦
+- 自主模式过于保守或过于冒险
+- 团队在长时间运行前需要明确的批准策略
 
-## Supported Modes
+## 支持的模式
 
 - `suggest`
 - `auto`
 - `full-auto`
 
-## Workflow
+## 工作流程
 
-1. Identify requested approval posture.
-2. Explain side-effect and high-risk confirmation behavior for the selected mode.
-3. Persist/update `.omi/state/approval.json` when filesystem tools are available.
-4. Clarify that runtime approval flags remain host-CLI concerns.
+1. 识别请求的批准姿态。
+2. 解释所选模式的副作用和高风险确认行为。
+3. 当文件系统工具可用时，持久化/更新 `.omi/state/approval.json`。
+4. 澄清运行时批准标志仍然是主机 CLI 的问题。
 
-## Output Template
+## 输出模板
 
 ```markdown
-## Approval
-- requested:
-- applied:
+## 批准
+- 请求：
+- 已应用：
 
-## Guardrails
+## 护栏
 - ...
 
-## Next Command
+## 下一个命令
 - ...
 ```

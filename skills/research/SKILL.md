@@ -1,43 +1,43 @@
 ---
 name : "research"
-description : "Run source-backed technical research and convert findings into implementation-ready guidance."
+description : "运行有来源支持的技术研究并将发现转换为就绪实现的指导。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill when external documentation, standards, or library comparisons are needed.
+当需要外部文档、标准或库比较时，使用此技能。
 
-## Trigger
+## 触发条件
 
-- User asks for latest API behavior or version-sensitive guidance
-- Tradeoff decisions require evidence from primary sources
+- 用户要求最新的 API 行为或版本敏感的指导
+- 权衡决策需要来自主要来源的证据
 
-## Workflow
+## 工作流程
 
-1. Split the question into focused research sub-questions.
-2. Prefer official docs/specs and primary maintainers.
-3. Record version/date context and confidence.
-4. Compare options with explicit criteria.
-5. Produce implementation recommendations for this repository.
+1. 将问题分解为专注的研究子问题。
+2. 优先使用官方文档/规范和主要维护者。
+3. 记录版本/日期上下文和置信度。
+4. 使用明确标准比较选项。
+5. 为此仓库生成实现建议。
 
-## Output Template
+## 输出模板
 
 ```markdown
-## Key Findings
+## 关键发现
 - ...
 
-## Source-Based Comparison
-- Option A: ...
-- Option B: ...
+## 基于来源的比较
+- 选项 A：...
+- 选项 B：...
 
-## Recommendation
+## 建议
 - ...
 
-## Risks / Unknowns
+## 风险 / 未知因素
 - ...
 ```
 
-## Notes
+## 注意事项
 
-- Keep quotes short and provide links.
-- Escalate to planning (`$plan`) if research changes scope.
+- 保持引用简短并提供链接。
+- 如果研究改变了范围，升级到规划（`$plan`）。

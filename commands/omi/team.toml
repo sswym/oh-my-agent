@@ -1,45 +1,45 @@
-description = "Run the full omi staged team pipeline for a complex task."
+description = "为复杂任务运行完整的 omi 分阶段团队管道。"
 prompt = """
-Coordinate the request with omi agents.
+与 omi 智能体协调请求。
 
-Task:
+任务：
 $ARGUMENTS
 
-Execution protocol (staged):
-1. `team-plan`: Delegate decomposition to `omi-planner` and architecture checks to `omi-architect`.
-2. `team-prd`: Delegate scope lock and acceptance criteria to `omi-product`.
-3. `team-exec`: Delegate implementation slices to `omi-executor`.
-4. `team-verify`: Delegate validation to `omi-reviewer` and `omi-verifier`.
-5. `team-fix`: If verification fails, delegate root-cause and patches to `omi-debugger` + `omi-executor`.
-6. Repeat steps 3-5 until acceptance criteria pass or blockers are explicit.
-7. Return one merged lifecycle report.
+执行协议（分阶段）：
+1. `team-plan`：将分解委派给 `omi-planner`，将架构检查委派给 `omi-architect`。
+2. `team-prd`：将范围锁定和验收标准委派给 `omi-product`。
+3. `team-exec`：将实现片段委派给 `omi-executor`。
+4. `team-verify`：将验证委派给 `omi-reviewer` 和 `omi-verifier`。
+5. `team-fix`：如果验证失败，将根因分析和补丁委派给 `omi-debugger` + `omi-executor`。
+6. 重复步骤 3-5 直到验收标准通过或阻塞问题明确。
+7. 返回一个合并的生命周期报告。
 
-State handling:
-- If filesystem tools are available, update `.omi/state/workflow.md` with stage status and open blockers.
-- Keep verification evidence concise (tests, checks, reasoning).
+状态处理：
+- 如果文件系统工具可用，更新 `.omi/state/workflow.md` 包含阶段状态和开放的阻塞问题。
+- 保持验证证据简洁（测试、检查、推理）。
 
-Final report format:
-## Pipeline Summary
-- Active mode:
-- Current stage:
-- Completion status:
+最终报告格式：
+## 管道摘要
+- 活动模式：
+- 当前阶段：
+- 完成状态：
 
-## Team Plan
+## 团队计划
 - ...
 
-## Stage Results
-- team-plan:
-- team-prd:
-- team-exec:
-- team-verify:
-- team-fix:
+## 阶段结果
+- team-plan：
+- team-prd：
+- team-exec：
+- team-verify：
+- team-fix：
 
-## Work Completed
+## 已完成工作
 - ...
 
-## Validation
+## 验证
 - ...
 
-## Open Items
+## 开放项目
 - ...
 """

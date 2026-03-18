@@ -1,40 +1,40 @@
 ---
 name : "intent"
-description : "Classify user intent and route work to the correct omi stage before execution starts."
+description : "在执行开始前分类用户意图并将工作路由到正确的 omi 阶段。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill as an intake gate to reduce command-stage mismatch.
+使用此技能作为入口门控以减少命令-阶段不匹配。
 
-## Trigger
+## 触发条件
 
-- User request is ambiguous (plan vs implement vs verify)
-- Team starts work without explicit stage context
-- Scope and acceptance criteria look incomplete
+- 用户请求模糊（规划 vs 实现 vs 验证）
+- 团队在没有明确阶段上下文的情况下开始工作
+- 范围和验收标准看起来不完整
 
-## Workflow
+## 工作流程
 
-1. Classify primary intent (`plan`, `prd`, `exec`, `verify`, `fix`, `research`, `lifecycle`).
-2. Detect missing inputs required for that intent.
-3. Flag command-intent mismatch risks.
-4. Recommend exact next `/omi:*` command or `$skill`.
-5. Produce a ready-to-run handoff prompt.
+1. 分类主要意图（`plan`、`prd`、`exec`、`verify`、`fix`、`research`、`lifecycle`）。
+2. 检测该意图所需的缺少输入。
+3. 标记命令-意图不匹配风险。
+4. 推荐确切的下一个 `/omi:*` 命令或 `$skill`。
+5. 生成就绪运行的交接提示。
 
-## Output Template
+## 输出模板
 
 ```markdown
-## Intent
-- primary:
-- confidence:
+## 意图
+- 主要：
+- 置信度：
 
-## Missing Inputs
+## 缺少输入
 - ...
 
-## Recommended Route
-- next command:
-- delegate:
+## 推荐路由
+- 下一个命令：
+- 委派：
 
-## Handoff Prompt
+## 交接提示
 - ...
 ```

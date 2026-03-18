@@ -1,24 +1,24 @@
-description = "Perform context and prompt-cache optimization review for the current task."
+description = "为当前任务执行上下文和提示缓存优化审查。"
 prompt = """
-Run the omi context optimization workflow.
+运行 omi 上下文优化工作流。
 
-User context:
+用户上下文：
 $ARGUMENTS
 
-Tasks:
-1. Identify avoidable context bloat and repeated payload.
-2. List likely cache breakers in current workflow.
-3. Propose a cache-safe compaction strategy.
-4. Provide practical operating rules for the next turns.
+任务：
+1. 识别可避免的上下文膨胀和重复负载。
+2. 列出当前工作流中可能的缓存破坏者。
+3. 提出缓存安全的压缩策略。
+4. 为后续轮次提供实用的操作规则。
 
-Output format:
-## Context Health
+输出格式：
+## 上下文健康状况
 - ...
 
-## Cache Breakers
+## 缓存破坏者
 - ...
 
-## Optimization Plan
+## 优化计划
 1. ...
 2. ...
 3. ...

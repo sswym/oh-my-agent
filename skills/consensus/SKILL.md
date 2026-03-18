@@ -1,39 +1,39 @@
 ---
 name : "consensus"
-description : "Compare multiple implementation options and converge on one decision with explicit tradeoffs."
+description : "比较多个实现选项并收敛到一个带有明确权衡的决策。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill when the team must choose among competing technical approaches.
+当团队必须在竞争的技术方法之间进行选择时，使用此技能。
 
-## Trigger
+## 触发条件
 
-- There are 2+ viable options
-- Decision quality materially affects delivery risk
-- User asks for recommendation with rationale
+- 有 2 个或更多可行选项
+- 决策质量实质性地影响交付风险
+- 用户要求推荐并提供理由
 
-## Workflow
+## 工作流程
 
-1. Define decision criteria.
-2. Generate candidate options.
-3. Score options against criteria.
-4. Select one option and explain rejections.
-5. Produce actionable implementation handoff.
+1. 定义决策标准。
+2. 生成候选选项。
+3. 根据标准对选项评分。
+4. 选择一个选项并解释拒绝原因。
+5. 生成可执行的实现交接。
 
-## Output Template
+## 输出模板
 
 ```markdown
-## Criteria
+## 标准
 - ...
 
-## Option Table
-| Option | Speed | Risk | Maintainability | Reversibility |
+## 选项表
+| 选项 | 速度 | 风险 | 可维护性 | 可逆性 |
 | --- | --- | --- | --- | --- |
 
-## Decision
+## 决策
 - ...
 
-## Handoff
+## 交接
 - ...
 ```

@@ -1,17 +1,17 @@
-description = "Inspect or configure omi hook pipeline profiles, triggers, and safety policy."
+description = "检查或配置 omi 钩子管道配置文件、触发器和安全策略。"
 prompt = """
-Run omi hook pipeline manager.
+运行 omi 钩子管道管理器。
 
-Input:
+输入：
 $ARGUMENTS
 
-Protocol:
-1. Parse requested action:
+协议：
+1. 解析请求的操作：
    - `status`
    - `on` / `off`
    - `profile <strict|balanced|fast>`
    - `events`
-2. Manage native event triggers:
+2. 管理原生事件触发器：
    - `session-start`
    - `stage-transition`
    - `pre-verify`
@@ -19,25 +19,25 @@ Protocol:
    - `checkpoint-save`
    - `blocker-raised`
    - `session-stop`
-3. Manage derived signals (opt-in, state-driven):
+3. 管理派生信号（可选、状态驱动）：
    - `context-drift`
    - `risk-spike`
    - `loop-stall`
    - `token-burst`
    - `blocker-repeat`
-4. Build deterministic execution lanes:
-   - `P0-safety` (permission/risk guardrails)
-   - `P1-quality` (tests/docs/acceptance checks)
-   - `P2-optimization` (context compaction/perf hints)
-5. Enforce efficiency controls:
-   - idempotency key per event
-   - debounce window for repeated triggers
-   - timeout budget per lane
-   - cooldown after repeated failures
-6. Enforce team-safety: side-effect hooks must be disabled in delegated sub-agent turns unless user explicitly allows them.
-7. If filesystem tools are available, write/update `.omi/state/hooks.json`.
+4. 构建确定性执行通道：
+   - `P0-safety`（权限/风险护栏）
+   - `P1-quality`（测试/文档/验收检查）
+   - `P2-optimization`（上下文压缩/性能提示）
+5. 强制执行效率控制：
+   - 每个事件的幂等键
+   - 重复触发器的去抖动窗口
+   - 每个通道的超时预算
+   - 重复失败后的冷却
+6. 强制执行团队安全：在委托的子智能体轮次中必须禁用副作用钩子，除非用户明确允许。
+7. 如果文件系统工具可用，写入/更新 `.omi/state/hooks.json`。
 
-Suggested `hooks.json` shape:
+建议的 `hooks.json` 格式：
 {
   "enabled": true,
   "profile": "balanced",
@@ -61,22 +61,22 @@ Suggested `hooks.json` shape:
   "source": "omi:hooks"
 }
 
-Output format:
-## Hook Status
-- requested:
-- applied:
-- enabled:
-- profile:
-- persisted:
+输出格式：
+## 钩子状态
+- 请求：
+- 已应用：
+- 已启用：
+- 配置文件：
+- 已持久化：
 
-## Active Lanes
-| Lane | Purpose | Timeout | Debounce |
+## 活动通道
+| 通道 | 目的 | 超时 | 去抖动 |
 | --- | --- | --- | --- |
 
-## Trigger Matrix
-| Trigger | Enabled | Lane | Notes |
+## 触发器矩阵
+| 触发器 | 已启用 | 通道 | 说明 |
 | --- | --- | --- | --- |
 
-## Next Command
+## 下一个命令
 - ...
 """

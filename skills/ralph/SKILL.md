@@ -1,44 +1,44 @@
 ---
 name : "ralph"
-description : "Run strict quality-gated orchestration where every completion claim must pass verification gates."
+description : "运行严格的质量门控编排，每个完成声明都必须通过验证门控。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill for high-confidence delivery where quality gates are mandatory.
+对于质量门控强制性且需要高置信度交付的任务，使用此技能。
 
-## Trigger
+## 触发条件
 
-- User prioritizes correctness/reliability over raw speed
-- Task has high regression risk
-- Release-readiness decision is required
+- 用户优先考虑正确性/可靠性而非原始速度
+- 任务具有高回归风险
+- 需要发布就绪性决策
 
-## Workflow
+## 工作流程
 
-1. Execute full pipeline: `team-plan -> team-prd -> team-exec -> team-verify`.
-2. If verification fails, run `team-fix` and return to `team-verify`.
-3. Repeat until acceptance criteria pass or blockers are explicit.
-4. Summarize gate evidence and final ship decision.
+1. 执行完整管道：`team-plan -> team-prd -> team-exec -> team-verify`。
+2. 如果验证失败，运行 `team-fix` 并返回到 `team-verify`。
+3. 重复直到验收标准通过或阻塞问题明确。
+4. 总结门控证据和最终发布决策。
 
-## Rules
+## 规则
 
-- Never skip `team-verify`.
-- No "done" status without criterion-level pass evidence.
-- Separate blockers from unresolved nice-to-haves.
+- 从不跳过 `team-verify`。
+- 没有标准级别通过证据时不声明"完成"状态。
+- 将阻塞与未解决的最好有项目分开。
 
-## Output Template
+## 输出模板
 
 ```markdown
-## Mode
+## 模式
 - ralph
 
-## Gate Board
-| Gate | Status | Evidence |
+## 门控板
+| 门控 | 状态 | 证据 |
 | --- | --- | --- |
 
-## Risks
+## 风险
 - ...
 
-## Ship Decision
-- ready / not ready
+## 发布决策
+- 就绪 / 未就绪
 ```

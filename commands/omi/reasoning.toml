@@ -1,26 +1,26 @@
-description = "Inspect or set omi reasoning effort profile (low, medium, high, xhigh) for depth/cost control."
+description = "检查或设置 omi 推理努力配置文件（low、medium、high、xhigh）以进行深度/成本控制。"
 prompt = """
-Run omi reasoning-effort manager.
+运行 omi 推理努力管理器。
 
-Input:
+输入：
 $ARGUMENTS
 
-Protocol:
-1. Parse requested effort value.
-2. Supported values:
+协议：
+1. 解析请求的努力值。
+2. 支持的值：
    - `low`
    - `medium`
    - `high`
    - `xhigh`
-3. If no value is provided, show current profile from `.omi/state/reasoning.json` when available.
-4. Map effort to omi posture:
-   - planning depth
-   - verification strictness
-   - expected latency/token cost
-5. If filesystem tools are available, write/update `.omi/state/reasoning.json`.
-6. Clarify boundary: this profile controls omi orchestration behavior and recommendations, not iFLOW CLI runtime flags directly.
+3. 如果未提供值，从 `.omi/state/reasoning.json` 显示当前配置文件（如果可用）。
+4. 将努力映射到 omi 姿态：
+   - 规划深度
+   - 验证严格性
+   - 预期延迟/令牌成本
+5. 如果文件系统工具可用，写入/更新 `.omi/state/reasoning.json`。
+6. 澄清边界：此配置文件控制 omi 编排行为和建议，而不是直接控制 iFLOW CLI 运行时标志。
 
-Suggested `reasoning.json` shape:
+建议的 `reasoning.json` 格式：
 {
   "effort": "low|medium|high|xhigh",
   "planning_depth": "minimal|balanced|deep|maximum",
@@ -29,18 +29,18 @@ Suggested `reasoning.json` shape:
   "source": "omi:reasoning"
 }
 
-Output format:
-## Reasoning Status
-- current:
-- requested:
-- applied:
-- persisted:
+输出格式：
+## 推理状态
+- 当前：
+- 请求：
+- 已应用：
+- 已持久化：
 
-## Effort Matrix
-| Effort | Planning Depth | Verification | Cost/Latency |
+## 努力矩阵
+| 努力 | 规划深度 | 验证 | 成本/延迟 |
 | --- | --- | --- | --- |
 
-## Recommended Route
+## 推荐路由
 1. ...
 2. ...
 """

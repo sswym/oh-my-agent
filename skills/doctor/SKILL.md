@@ -1,37 +1,37 @@
 ---
 name : "doctor"
-description : "Run omi readiness diagnostics for commands, skills, state files, and team/hook safety posture."
+description : "运行 omi 就绪性诊断，检查命令、技能、状态文件和团队/钩子安全姿态。"
 ---
 
-## Purpose
+## 目的
 
-Use this skill to diagnose setup or workflow drift before starting autonomous or multi-agent execution.
+在开始自主或多智能体执行之前，使用此技能诊断设置或工作流漂移。
 
-## Trigger
+## 触发条件
 
-- User reports command/skill not working as expected
-- Team wants a preflight health check before autonomous loops
-- Session has repeated blockers with unclear root cause
+- 用户报告命令/技能未按预期工作
+- 团队希望在自主循环之前进行飞行前健康检查
+- 会话有重复的阻塞且根因不明确
 
-## Workflow
+## 工作流程
 
-1. Select diagnostic scope (`status`, `team`, or `hooks`).
-2. Check extension assets and command/skill readiness.
-3. Check state integrity under `.omi/state/` when available.
-4. Classify findings (`critical`, `major`, `minor`) and list actions.
-5. Recommend a safe next command to continue.
+1. 选择诊断范围（`status`、`team` 或 `hooks`）。
+2. 检查扩展资产和命令/技能就绪性。
+3. 检查 `.omi/state/` 下的状态完整性（如果可用）。
+4. 对发现进行分类（`critical`、`major`、`minor`）并列出操作。
+5. 推荐安全的下一个命令以继续。
 
-## Output Template
+## 输出模板
 
 ```markdown
-## Doctor
-- scope:
-- overall:
+## 医生
+- 范围：
+- 总体：
 
-## Findings
-| Severity | Area | Finding | Fix |
+## 发现
+| 严重程度 | 区域 | 发现 | 修复 |
 | --- | --- | --- | --- |
 
-## Next Command
+## 下一个命令
 - ...
 ```

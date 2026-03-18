@@ -343,6 +343,10 @@ update_settings() {
             "type": "command",
             "command": "cli-lsp-client start",
             "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "bash script/state-utils.sh init"
           }
         ]
       }
