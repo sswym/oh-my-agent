@@ -58,6 +58,50 @@
 
 oh-my-agent (oma) 是基于多智能体工作流的智能命令行工具，由 oh-my-gemini-cli 修改而成。提供了一套完整的多智能体工作流层，帮助开发者更高效地进行代码编写、调试、规划和验证。
 
+## 安装
+
+### Claude Code 插件安装（推荐）
+
+oh-my-agent 现已支持作为 Claude Code 插件使用。
+
+#### 方法 1：直接安装（最简单）
+
+```bash
+# 直接从 GitHub 仓库安装
+claude plugin install sswym/oh-my-iflow
+```
+
+#### 方法 2：通过市场安装
+
+```bash
+# 添加市场
+claude plugin marketplace add sswym/oh-my-iflow
+
+# 安装插件
+claude plugin install oh-my-agent@oh-my-agent-marketplace
+```
+
+#### 验证安装
+
+```bash
+# 查看已安装的插件
+claude plugin list
+
+# 查看可用命令
+claude --help
+```
+
+安装成功后，您可以使用以下功能：
+
+- **Skills**: 24 个技能（approval, autopilot, doctor, execute, hooks, memory, plan, team 等）
+- **Commands**: 命令文档和配置
+
+#### 卸载插件
+
+```bash
+claude plugin uninstall oh-my-agent@oh-my-agent-marketplace
+```
+
 ## 核心特性
 
 ### 多智能体协作
@@ -98,24 +142,7 @@ team-plan → team-prd → team-exec → team-verify → team-fix
 - 规则包管理
 - 项目映射
 
-# 快速开始
-## 安装
-
-```bash
-git clone https://github.com/sswym/oh-my-iflow.git
-cd oh-my-iflow
-bash install.sh --claude   # 安装为 Claude Code 插件（推荐）
-bash install.sh --local    # 在当前目录下安装
-bash install.sh --global   # 全局安装
-```
-
-## 卸载
-
-```bash
-bash install.sh --uninstall
-```
-
-## 贡献
+## 使用方法
 
 欢迎贡献！请随时提交 Pull Request 或创建 Issue。
 
