@@ -18,5 +18,5 @@
   ],
   "skills": "./skills/",
   "agents": "./agents/",
-  "commands": "./commands/"
+  "commands": "./commands-md/"
 }
