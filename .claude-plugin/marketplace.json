@@ -1,0 +1,38 @@
+{
+    "name": "oh-my-agent-marketplace",
+    "owner": {
+        "name": "oh-my-iflow contributors"
+    },
+    "metadata": {
+        "description": "多智能体工作流扩展插件市场",
+        "version": "1.0.0"
+    },
+    "plugins": [
+        {
+            "name": "oh-my-agent",
+            "source": {"repo": "sswym/oh-my-iflow", "ref": "main"},
+            "description": "多智能体工作流扩展，提供完整的 AI 辅助编程工作流",
+            "version": "1.0.0",
+            "author": {
+                "name": "oh-my-iflow contributors"
+            },
+            "homepage": "https://github.com/sswym/oh-my-iflow",
+            "repository": "https://github.com/sswym/oh-my-iflow",
+            "license": "MIT",
+            "keywords": [
+                "claude-code",
+                "plugin",
+                "multi-agent",
+                "workflow",
+                "orchestration",
+                "iflow"
+            ],
+            "category": "development",
+            "tags": [
+                "agents",
+                "workflow",
+                "orchestration"
+            ]
+        }
+    ]
+}

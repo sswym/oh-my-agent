@@ -1,6 +1,6 @@
 ---
 name : "hud"
-description : "控制 omi 可视化 HUD 配置文件，并在正常、紧凑或隐藏模式下保持状态输出可读。"
+description : "控制 oma 可视化 HUD 配置文件，并在正常、紧凑或隐藏模式下保持状态输出可读。"
 ---
 
 ## 目的
@@ -16,9 +16,9 @@ description : "控制 omi 可视化 HUD 配置文件，并在正常、紧凑或�
 ## 工作流程
 
 1. 识别请求的可见性配置文件（`normal`、`compact`、`hidden`）。
-2. 当文件系统工具可用时，更新/持久化 `.omi/state/hud.json`。
+2. 当文件系统工具可用时，更新/持久化 `.oma/state/hud.json`。
 3. 返回与所选配置文件匹配的 HUD 预览行。
-4. 推荐 `/omi:status` 作为验证。
+4. 推荐 `/oma:status` 作为验证。
 
 ## 输出模板
 
@@ -29,9 +29,9 @@ description : "控制 omi 可视化 HUD 配置文件，并在正常、紧凑或�
 
 ## 预览
 ~~~text
-[omi][MODE ...][STAGE ...][TASKS ...][RISKS ...][NEXT ...]
+[oma][MODE ...][STAGE ...][TASKS ...][RISKS ...][NEXT ...]
 ~~~
 
 ## 下一个命令
-- /omi:status
+- /oma:status
 ```

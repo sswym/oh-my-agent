@@ -1,3 +1,0 @@
-[test]
-retry = 3
-preload = ["./test-setup.ts"]

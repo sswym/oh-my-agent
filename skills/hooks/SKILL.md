@@ -1,6 +1,6 @@
 ---
 name : "hooks"
-description : "操作 omi 的扩展原生钩子管道，具有确定性触发器、安全门控和效率预算。"
+description : "操作 oma 的扩展原生钩子管道，具有确定性触发器、安全门控和效率预算。"
 ---
 
 ## 目的
@@ -19,7 +19,7 @@ description : "操作 omi 的扩展原生钩子管道，具有确定性触发器
 2. 将每个触发器分配到一个执行通道（`P0-safety`、`P1-quality`、`P2-optimization`）。
 3. 强制执行确定性顺序、幂等键、去抖动和超时预算。
 4. 为工作器/委托会话强制执行团队安全策略。
-5. 在高自主循环之前推荐验证（`/omi:hooks-validate`）和试运行（`/omi:hooks-test`）。
+5. 在高自主循环之前推荐验证（`/oma:hooks-validate`）和试运行（`/oma:hooks-test`）。
 
 ## 护栏
 
@@ -43,6 +43,6 @@ description : "操作 omi 的扩展原生钩子管道，具有确定性触发器
 - ...
 
 ## 下一个命令
-1. /omi:hooks-validate
-2. /omi:hooks-test
+1. /oma:hooks-validate
+2. /oma:hooks-test
 ```

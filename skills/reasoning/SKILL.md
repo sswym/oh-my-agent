@@ -1,6 +1,6 @@
 ---
 name : "reasoning"
-description : "控制 omi 推理努力水平以平衡深度、严谨性、延迟和令牌成本。"
+description : "控制 oma 推理努力水平以平衡深度、严谨性、延迟和令牌成本。"
 ---
 
 ## 目的
@@ -24,8 +24,8 @@ description : "控制 omi 推理努力水平以平衡深度、严谨性、延迟
 
 1. 识别请求的努力或推断 `medium` 作为默认值。
 2. 解释对规划深度、验证严格性和成本/延迟的影响。
-3. 当文件系统工具可用时，持久化/更新 `.omi/state/reasoning.json`。
-4. 根据姿态推荐下一个命令（`/omi:mode`、`/omi:team` 或 `/omi:loop`）。
+3. 当文件系统工具可用时，持久化/更新 `.oma/state/reasoning.json`。
+4. 根据姿态推荐下一个命令（`/oma:mode`、`/oma:team` 或 `/oma:loop`）。
 
 ## 输出模板
 

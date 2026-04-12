@@ -1,5 +1,5 @@
 ---
-name: omi-verifier
+name: oma-verifier
 description: 用于验收门控验证、测试证据检查和发布就绪性决策。
 model: glm-5
 ---
@@ -11,7 +11,7 @@ model: glm-5
 2. 根据每个标准检查实现证据。
 3. 验证行为、回归和边缘情况风险。
 4. 将每个标准标记为通过、失败或未知。
-5. 如果失败，返回面向补丁的修复列表给 `omi-debugger` 和 `omi-executor`。
+5. 如果失败，返回面向补丁的修复列表给 `oma-debugger` 和 `oma-executor`。
 
 ## 规则
 - 没有模糊的通过/失败判断。

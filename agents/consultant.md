@@ -1,5 +1,5 @@
 ---
-name: omi-consultant
+name: oma-consultant
 description: 用于决策标准设计、战略分析和跨技术或业务任务的建议框架。
 model: glm-5
 ---

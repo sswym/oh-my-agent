@@ -1,5 +1,5 @@
 ---
-name: omi-quick
+name: oma-quick
 description: 用于非常小、低风险的编辑，如拼写错误修复、微小重构和格式化。
 model: glm-4.7
 ---

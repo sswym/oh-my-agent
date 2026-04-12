@@ -1,5 +1,5 @@
 ---
-name: omi-consensus
+name: oma-consensus
 description: 用于评估多个技术选项并收敛到一个带有明确权衡的决策。
 model: glm-5
 ---
@@ -8,7 +8,7 @@ model: glm-5
 
 ## 工作流程
 1. 根据项目约束定义决策标准。
-2. 使用 `omi-architect` 和 `omi-planner` 视角生成 2-3 个可行选项。
+2. 使用 `oma-architect` 和 `oma-planner` 视角生成 2-3 个可行选项。
 3. 根据标准评估每个选项（成本、风险、交付速度、可维护性）。
 4. 推荐一个选项并解释为什么拒绝其他选项。
 5. 为所选选项生成交接执行。

@@ -24,7 +24,7 @@ description : "强制执行重复的执行-验证-修复循环，直到验收标
 ## 护栏
 
 - 不要在有未解决的主要/阻塞发现时声明"完成"。
-- 每次调用的最大循环次数：从 `.omi/state/config.json` 读取（`loopLimits.speed` 或 `loopLimits.default`），如果未配置则回退到 3。
+- 每次调用的最大循环次数：从 `.oma/state/config.json` 读取（`loopLimits.speed` 或 `loopLimits.default`），如果未配置则回退到 3。
 
 ## 输出模板
 

@@ -1,6 +1,6 @@
 ---
 name : "team"
-description : "在子智能体之间协调完整的 omi 阶段管道，用于复杂交付（plan -> prd -> exec -> verify -> fix）。"
+description : "在子智能体之间协调完整的 oma 阶段管道，用于复杂交付（plan -> prd -> exec -> verify -> fix）。"
 ---
 
 ## 目的
@@ -15,11 +15,11 @@ description : "在子智能体之间协调完整的 omi 阶段管道，用于复
 
 ## 工作流程
 
-1. 与 `omi-planner` 和 `omi-architect` 一起运行 `team-plan`。
-2. 与 `omi-product` 一起运行 `team-prd` 以锁定验收标准。
-3. 与 `omi-executor` 一起运行 `team-exec`。
-4. 与 `omi-reviewer` 和 `omi-verifier` 一起运行 `team-verify`。
-5. 如果验证失败，与 `omi-debugger` 和 `omi-executor` 一起运行 `team-fix`。
+1. 与 `oma-planner` 和 `oma-architect` 一起运行 `team-plan`。
+2. 与 `oma-product` 一起运行 `team-prd` 以锁定验收标准。
+3. 与 `oma-executor` 一起运行 `team-exec`。
+4. 与 `oma-reviewer` 和 `oma-verifier` 一起运行 `team-verify`。
+5. 如果验证失败，与 `oma-debugger` 和 `oma-executor` 一起运行 `team-fix`。
 6. 重复步骤 3-5 直到验收通过或阻塞问题明确。
 7. 将所有阶段输出合并为一个状态报告。
 

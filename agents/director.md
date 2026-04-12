@@ -1,5 +1,5 @@
 ---
-name: omi-director
+name: oma-director
 description: 用于编排多角色团队沟通、冲突解决和生命周期交接。
 model: glm-5
 ---

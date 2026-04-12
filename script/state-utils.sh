@@ -1,14 +1,14 @@
 #!/bin/bash
-# omi State Management Utilities
-# Unified state management for oh-my-iflow
+# oma State Management Utilities
+# Unified state management for oh-my-agent
 
 set -e
 
 # Default state directory
-STATE_DIR="${OMI_STATE_DIR:-.omi/state}"
-MEMORY_DIR="${OMI_MEMORY_DIR:-.omi/memory}"
-RULES_DIR="${OMI_RULES_DIR:-.omi/rules}"
-HOOKS_DIR="${OMI_HOOKS_DIR:-.omi/hooks}"
+STATE_DIR="${oma_STATE_DIR:-.oma/state}"
+MEMORY_DIR="${oma_MEMORY_DIR:-.oma/memory}"
+RULES_DIR="${oma_RULES_DIR:-.oma/rules}"
+HOOKS_DIR="${oma_HOOKS_DIR:-.oma/hooks}"
 CONFIG_FILE="${STATE_DIR}/config.json"
 
 # Default configuration
@@ -20,14 +20,14 @@ DEFAULT_CONFIG='{
     "autopilot": 5,
     "ralph": -1
   },
-  "stateDir": ".omi/state",
-  "memoryDir": ".omi/memory",
-  "rulesDir": ".omi/rules",
-  "hooksDir": ".omi/hooks"
+  "stateDir": ".oma/state",
+  "memoryDir": ".oma/memory",
+  "rulesDir": ".oma/rules",
+  "hooksDir": ".oma/hooks"
 }'
 
 # Initialize state directories
-omi_init() {
+oma_init() {
 	mkdir -p "$STATE_DIR" "$MEMORY_DIR" "$RULES_DIR" "$HOOKS_DIR"
 
 	if [[ ! -f "$CONFIG_FILE" ]]; then
@@ -37,13 +37,13 @@ omi_init() {
 }
 
 # Get state file path
-omi_state_file() {
+oma_state_file() {
 	local name="$1"
 	echo "${STATE_DIR}/${name}"
 }
 
 # Read state value
-omi_read_state() {
+oma_read_state() {
 	local file="$1"
 	local path="${STATE_DIR}/${file}"
 
@@ -55,7 +55,7 @@ omi_read_state() {
 }
 
 # Write state value
-omi_write_state() {
+oma_write_state() {
 	local file="$1"
 	local content="$2"
 	local path="${STATE_DIR}/${file}"
@@ -65,7 +65,7 @@ omi_write_state() {
 }
 
 # Get config value (JSON path using jq)
-omi_get_config() {
+oma_get_config() {
 	local path="$1"
 
 	if command -v jq &>/dev/null && [[ -f "$CONFIG_FILE" ]]; then
@@ -76,7 +76,7 @@ omi_get_config() {
 }
 
 # Get loop limit for mode
-omi_get_loop_limit() {
+oma_get_loop_limit() {
 	local mode="${1:-default}"
 	local limit
 
@@ -88,7 +88,7 @@ omi_get_loop_limit() {
 }
 
 # Update state with timestamp
-omi_update_state() {
+oma_update_state() {
 	local file="$1"
 	local content="$2"
 	local timestamp=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
@@ -99,31 +99,31 @@ omi_update_state() {
 		fi
 	fi
 
-	omi_write_state "$file" "$content"
+	oma_write_state "$file" "$content"
 }
 
 # Check if state exists
-omi_state_exists() {
+oma_state_exists() {
 	local file="$1"
 	local path="${STATE_DIR}/${file}"
 	[[ -f "$path" ]]
 }
 
 # List all state files
-omi_list_state() {
+oma_list_state() {
 	find "$STATE_DIR" -type f -name "*.json" -o -name "*.md" 2>/dev/null | sort
 }
 
 # Clean state (remove all or specific)
-omi_clean_state() {
+oma_clean_state() {
 	local pattern="${1:-*}"
 	find "$STATE_DIR" -name "$pattern" -type f -delete 2>/dev/null
 	echo "Cleaned state files matching: $pattern"
 }
 
 # Show state summary
-omi_status() {
-	echo "=== omi State Status ==="
+oma_status() {
+	echo "=== oma State Status ==="
 	echo ""
 	echo "State Directory: $STATE_DIR"
 	echo "Config File: $CONFIG_FILE"
@@ -136,7 +136,7 @@ omi_status() {
 	fi
 
 	echo "State Files:"
-	omi_list_state | while read -r file; do
+	oma_list_state | while read -r file; do
 		local size=$(stat -f%z "$file" 2>/dev/null || stat -c%s "$file" 2>/dev/null || echo "?")
 		echo "  $(basename "$file") ($size bytes)"
 	done
@@ -145,40 +145,40 @@ omi_status() {
 # Main entry point
 case "${1:-help}" in
 init)
-	omi_init
+	oma_init
 	;;
 file)
-	omi_state_file "${2:-}"
+	oma_state_file "${2:-}"
 	;;
 read)
-	omi_read_state "${2:-}"
+	oma_read_state "${2:-}"
 	;;
 write)
-	omi_write_state "${2:-}" "${3:-}"
+	oma_write_state "${2:-}" "${3:-}"
 	;;
 config)
-	omi_get_config "${2:-.}"
+	oma_get_config "${2:-.}"
 	;;
 loop-limit)
-	omi_get_loop_limit "${2:-default}"
+	oma_get_loop_limit "${2:-default}"
 	;;
 update)
-	omi_update_state "${2:-}" "${3:-}"
+	oma_update_state "${2:-}" "${3:-}"
 	;;
 exists)
-	omi_state_exists "${2:-}" && echo "yes" || echo "no"
+	oma_state_exists "${2:-}" && echo "yes" || echo "no"
 	;;
 list)
-	omi_list_state
+	oma_list_state
 	;;
 clean)
-	omi_clean_state "${2:-*}"
+	oma_clean_state "${2:-*}"
 	;;
 status)
-	omi_status
+	oma_status
 	;;
 help | *)
-	echo "omi State Management Utilities"
+	echo "oma State Management Utilities"
 	echo ""
 	echo "Usage: $0 <command> [args]"
 	echo ""

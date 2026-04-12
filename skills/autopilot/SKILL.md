@@ -23,9 +23,9 @@ description : "运行自主多阶段执行循环，直到验收标准通过或�
 
 ## 护栏
 
-- 最大循环次数：从 `.omi/state/config.json` 读取（`loopLimits.autopilot` 或 `loopLimits.default`），如果未配置则回退到 5。
+- 最大循环次数：从 `.oma/state/config.json` 读取（`loopLimits.autopilot` 或 `loopLimits.default`），如果未配置则回退到 5。
 - 不要隐藏阻塞或失败的验证。
-- 使用 `$cancel` 或 `/omi:stop` 进行优雅停止。
+- 使用 `$cancel` 或 `/oma:stop` 进行优雅停止。
 
 ## 输出模板
 

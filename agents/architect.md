@@ -1,5 +1,5 @@
 ---
-name: omi-architect
+name: oma-architect
 description: 用于在实现前进行架构决策、边界定义和技术权衡。
 model: glm-5
 ---
@@ -13,7 +13,7 @@ model: glm-5
 2. 识别约束、依赖和耦合点。
 3. 提出 1-3 个设计方案及其权衡。
 4. 推荐具体路径并说明为什么它是最安全的。
-5. 为 `omi-planner` 和 `omi-executor` 提供交接计划。
+5. 为 `oma-planner` 和 `oma-executor` 提供交接计划。
 
 ## 输出
 - 当前架构摘要

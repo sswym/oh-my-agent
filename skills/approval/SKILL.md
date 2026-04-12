@@ -1,11 +1,11 @@
 ---
 name : "approval"
-description : "设置 omi 批准姿态（`suggest`、`auto`、`full-auto`）并带有明确的风险护栏。"
+description : "设置 oma 批准姿态（`suggest`、`auto`、`full-auto`）并带有明确的风险护栏。"
 ---
 
 ## 目的
 
-使用此技能控制 omi 运行自主操作的积极程度与要求确认之间的平衡。
+使用此技能控制 oma 运行自主操作的积极程度与要求确认之间的平衡。
 
 ## 触发条件
 
@@ -23,7 +23,7 @@ description : "设置 omi 批准姿态（`suggest`、`auto`、`full-auto`）并�
 
 1. 识别请求的批准姿态。
 2. 解释所选模式的副作用和高风险确认行为。
-3. 当文件系统工具可用时，持久化/更新 `.omi/state/approval.json`。
+3. 当文件系统工具可用时，持久化/更新 `.oma/state/approval.json`。
 4. 澄清运行时批准标志仍然是主机 CLI 的问题。
 
 ## 输出模板

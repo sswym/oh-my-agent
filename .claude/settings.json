@@ -1,0 +1,1 @@
+{"$schema": "https://code.claude.com/schemas/settings.json", "extraKnownMarketplaces": [{"source": "github", "repo": "sswym/oh-my-iflow"}], "enabledPlugins": ["oh-my-agent"], "env": {"CLAUDE_CODE_PLUGIN_ROOT": "/home/david/oh-my/oh-my-iflow"}}

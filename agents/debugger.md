@@ -1,5 +1,5 @@
 ---
-name: omi-debugger
+name: oma-debugger
 description: 用于失败、不稳定行为、堆栈跟踪和根因分析。
 model: glm-5
 ---

@@ -1,5 +1,5 @@
 ---
-name: omi-reviewer
+name: oma-reviewer
 description: 用于专注于正确性、回归、安全性和缺失测试的代码审查。
 model: glm-5
 ---

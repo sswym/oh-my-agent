@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# iFlow CLI 安装脚本
-# 支持全局安装（~/.iflow）和本地安装（./.iflow）
+# oh-my-agent (oma) 安装脚本
+# 支持: --claude (Claude Code 插件), --global (~/.iflow), --local (./.iflow)
 
 set -e
 
@@ -10,476 +10,329 @@ RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
-NC='\033[0m' # No Color
+NC='\033[0m'
 
-# 获取脚本所在目录
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-# 需要复制的目录
-DIRS=("agents" "commands" "context" "script" "skills")
+# ============================================================================
+# 工具函数
+# ============================================================================
 
-# 检查并安装 bun
+info()  { echo -e "${BLUE}$*${NC}"; }
+ok()    { echo -e "${GREEN}✓ $*${NC}"; }
+warn()  { echo -e "${YELLOW}$*${NC}"; }
+err()   { echo -e "${RED}✗ $*${NC}"; }
+
+# ============================================================================
+# 依赖检查与安装
+# ============================================================================
+
 check_and_install_bun() {
-	echo -e "${BLUE}检查 bun 是否已安装...${NC}"
-	if command -v bun &>/dev/null; then
-		echo -e "${GREEN}✓ bun 已安装: $(bun --version)${NC}"
-		return 0
-	fi
+  info "检查 bun..."
+  if command -v bun &>/dev/null; then
+    ok "bun 已安装: $(bun --version)"
+    return 0
+  fi
 
-	echo -e "${YELLOW}bun 未安装，正在使用 npm 全局安装 bun...${NC}"
-	if command -v npm &>/dev/null; then
-		npm install -g bun
-		if command -v bun &>/dev/null; then
-			echo -e "${GREEN}✓ bun 安装成功: $(bun --version)${NC}"
-			return 0
-		else
-			echo -e "${RED}✗ bun 安装失败${NC}"
-			return 1
-		fi
-	else
-		echo -e "${RED}✗ npm 未安装，无法安装 bun${NC}"
-		return 1
-	fi
+  warn "bun 未安装，正在使用 npm 全局安装..."
+  if ! command -v npm &>/dev/null; then
+    err "npm 未安装，无法安装 bun"
+    return 1
+  fi
+
+  npm install -g bun
+  if command -v bun &>/dev/null; then
+    ok "bun 安装成功: $(bun --version)"
+  else
+    err "bun 安装失败"
+    return 1
+  fi
 }
-
-# 安装 cli-lsp-client
-install_cli_lsp_client() {
-	local cli_lsp_dir="$SCRIPT_DIR/cli-lsp-client"
-
-	if [ ! -d "$cli_lsp_dir" ]; then
-		echo -e "${YELLOW}cli-lsp-client 目录不存在，跳过安装${NC}"
-		return 0
-	fi
-
-	# 检查 cli-lsp-client 是否已经安装
-	if command -v cli-lsp-client &>/dev/null; then
-		echo -e "${GREEN}✓ cli-lsp-client 已安装: $(cli-lsp-client --version 2>/dev/null || echo 'version unknown')${NC}"
-		return 0
-	fi
-
-	# 检查 node_modules 是否存在（表示依赖已安装）
-	if [ -d "$cli_lsp_dir/node_modules" ]; then
-		echo -e "${GREEN}✓ cli-lsp-client 依赖已安装（node_modules 存在）${NC}"
-		# 如果 cli-lsp-client 命令不可用，可能需要创建软链接
-		if [ -f "$cli_lsp_dir/dist/cli.js" ]; then
-			echo -e "${BLUE}cli-lsp-client 命令不可用，创建软链接...${NC}"
-			ln -sf "$cli_lsp_dir/dist/cli.js" /usr/local/bin/cli-lsp-client 2>/dev/null ||
-				ln -sf "$cli_lsp_dir/dist/cli.js" "$HOME/.local/bin/cli-lsp-client" 2>/dev/null ||
-				echo -e "${YELLOW}无法创建软链接，请手动将 cli-lsp-client 添加到 PATH${NC}"
-		fi
-		return 0
-	fi
-
-	echo -e "${BLUE}安装 cli-lsp-client...${NC}"
-
-	if [ -f "$cli_lsp_dir/install.sh" ]; then
-		bash "$cli_lsp_dir/install.sh"
-		if [ $? -eq 0 ]; then
-			echo -e "${GREEN}✓ cli-lsp-client 安装成功${NC}"
-		else
-			echo -e "${RED}✗ cli-lsp-client 安装失败${NC}"
-			return 1
-		fi
-	else
-		echo -e "${RED}✗ cli-lsp-client/install.sh 不存在${NC}"
-		return 1
-	fi
-}
-
-# 检查并安装 rust-analyzer
-check_and_install_rust_analyzer() {
-	echo -e "${BLUE}检查 rust-analyzer (LSP 工具)...${NC}"
-
-	if command -v rust-analyzer &>/dev/null; then
-		echo -e "${GREEN}✓ rust-analyzer 已安装${NC}"
-		return 0
-	fi
-
-	echo -e "${YELLOW}✗ rust-analyzer 未安装${NC}"
-
-	# 检查是否存在 Rust 开发环境
-	if command -v rustup &>/dev/null; then
-		echo -e "${BLUE}检测到 Rust 开发环境 (rustup)${NC}"
-		echo -e "${BLUE}是否要安装 rust-analyzer? (y/n)${NC}"
-		read -p "选择: " choice
-
-		if [[ "$choice" =~ ^[Yy]$ ]]; then
-			echo -e "${BLUE}正在安装 rust-analyzer...${NC}"
-			rustup component add rust-analyzer
-			if command -v rust-analyzer &>/dev/null; then
-				echo -e "${GREEN}✓ rust-analyzer 安装成功${NC}"
-				return 0
-			else
-				echo -e "${RED}✗ rust-analyzer 安装失败${NC}"
-				return 1
-			fi
-		else
-			echo -e "${YELLOW}跳过 rust-analyzer 安装${NC}"
-			return 0
-		fi
-	elif command -v cargo &>/dev/null; then
-		echo -e "${BLUE}检测到 Rust 开发环境 (cargo)${NC}"
-		echo -e "${YELLOW}建议使用 rustup 安装 rust-analyzer: rustup component add rust-analyzer${NC}"
-		return 0
-	else
-		echo -e "${YELLOW}未检测到 Rust 开发环境，跳过 rust-analyzer 安装${NC}"
-		return 0
-	fi
-}
-# 检查和安装格式化工具
-check_and_install_formatters() {
-	local tools=(
-		"black:Python"
-		"shfmt:Shell"
-		"gofmt:Go"
-		"rustfmt:Rust"
-	)
-	local missing_tools=()
-
-	echo -e "${BLUE}检查格式化工具...${NC}"
-
-	for tool_info in "${tools[@]}"; do
-		IFS=':' read -r tool language <<<"$tool_info"
-		if command -v "$tool" &>/dev/null; then
-			echo -e "${GREEN}✓ $tool ($language) 已安装${NC}"
-		else
-			echo -e "${YELLOW}✗ $tool ($language) 未安装${NC}"
-			missing_tools+=("$tool:$language")
-		fi
-	done
-
-	if [ ${#missing_tools[@]} -eq 0 ]; then
-		echo -e "${GREEN}✓ 所有格式化工具已安装${NC}"
-		return 0
-	fi
-
-	echo ""
-	echo -e "${YELLOW}以下格式化工具未安装:${NC}"
-	for i in "${!missing_tools[@]}"; do
-		IFS=':' read -r tool language <<<"${missing_tools[$i]}"
-		echo "  $((i + 1)). $tool ($language)"
-	done
-
-	echo ""
-	echo -e "${BLUE}是否要安装这些工具? (可输入多个编号，用空格分隔，或输入 'all' 安装全部，输入 'n' 跳过)${NC}"
-	read -p "选择: " choice
-
-	if [[ "$choice" =~ ^[Nn]$ ]]; then
-		echo -e "${YELLOW}跳过格式化工具安装${NC}"
-		return 0
-	fi
-
-	if [[ "$choice" == "all" ]]; then
-		for tool_info in "${missing_tools[@]}"; do
-			IFS=':' read -r tool language <<<"$tool_info"
-			install_formatter "$tool" "$language"
-		done
-	else
-		for num in $choice; do
-			if [[ "$num" =~ ^[0-9]+$ ]] && [ "$num" -ge 1 ] && [ "$num" -le ${#missing_tools[@]} ]; then
-				index=$((num - 1))
-				IFS=':' read -r tool language <<<"${missing_tools[$index]}"
-				install_formatter "$tool" "$language"
-			else
-				echo -e "${RED}无效选择: $num${NC}"
-			fi
-		done
-	fi
-}
-
-# 安装单个格式化工具
 
 install_formatter() {
+  local tool=$1
+  local language=$2
 
-	local tool=
+  info "安装 $tool ($language)..."
+  case "$tool" in
+    black)
+      if command -v pip3 &>/dev/null; then pip3 install black
+      elif command -v pip &>/dev/null; then pip install black
+      else err "未找到 pip/pip3，无法安装 black"; return 1; fi
+      ;;
+    shfmt)
+      if command -v go &>/dev/null; then go install mvdan.cc/sh/v3/cmd/shfmt@latest
+      else err "未找到 go，无法安装 shfmt"; return 1; fi
+      ;;
+    gofmt)
+      if command -v go &>/dev/null; then warn "gofmt 随 Go 安装，已在系统中"; return 0
+      else warn "未检测到 Go，请安装: https://golang.org/dl/"; return 1; fi
+      ;;
+    rustfmt)
+      if command -v rustup &>/dev/null; then rustup component add rustfmt
+      else warn "未检测到 Rust 开发环境，跳过 rustfmt"; return 1; fi
+      ;;
+  esac
 
-	local language=$2
-
-	echo -e "${BLUE}安装 $tool ($language)...${NC}"
-
-	case "$tool" in
-
-	black)
-
-		if command -v pip3 &>/dev/null; then
-
-			pip3 install black
-
-		elif command -v pip &>/dev/null; then
-
-			pip install black
-
-		else
-
-			echo -e "${RED}✗ 未找到 pip/pip3，无法安装 black${NC}"
-
-			return 1
-
-		fi
-
-		;;
-
-	shfmt)
-
-		if command -v go &>/dev/null; then
-
-			go install mvdan.cc/sh/v3/cmd/shfmt@latest
-
-		else
-
-			echo -e "${RED}✗ 未找到 go，无法安装 shfmt${NC}"
-
-			return 1
-
-		fi
-
-		;;
-
-	gofmt)
-
-		if command -v go &>/dev/null; then
-
-			echo -e "${YELLOW}gofmt 通常随 Go 安装，已在系统中${NC}"
-
-			return 0
-
-		else
-
-			echo -e "${YELLOW}未检测到 Go 开发环境，请安装 Go: https://golang.org/dl/${NC}"
-
-			return 1
-
-		fi
-
-		;;
-
-	rustfmt)
-
-		if command -v rustup &>/dev/null; then
-
-			rustup component add rustfmt
-
-		elif command -v cargo &>/dev/null; then
-
-			echo -e "${YELLOW}建议使用 rustup 安装 rustfmt: rustup component add rustfmt${NC}"
-
-			return 1
-
-		else
-
-			echo -e "${YELLOW}未检测到 Rust 开发环境，跳过 rustfmt 安装${NC}"
-
-			return 1
-
-		fi
-
-		;;
-
-	esac
-
-	if command -v "$tool" &>/dev/null; then
-
-		echo -e "${GREEN}✓ $tool 安装成功${NC}"
-
-	else
-
-		echo -e "${RED}✗ $tool 安装失败${NC}"
-
-		return 1
-
-	fi
-
+  if command -v "$tool" &>/dev/null; then ok "$tool 安装成功"
+  else err "$tool 安装失败"; return 1; fi
 }
 
-# 检查目录是否存在
-check_dirs() {
-	for dir in "${DIRS[@]}"; do
-		if [ ! -d "$SCRIPT_DIR/$dir" ]; then
-			echo -e "${RED}错误: 目录 $dir 不存在${NC}"
-			exit 1
-		fi
-	done
+check_and_install_formatters() {
+  local tools=("black:Python" "shfmt:Shell" "gofmt:Go" "rustfmt:Rust")
+  local missing=()
+
+  info "检查格式化工具..."
+  for tool_info in "${tools[@]}"; do
+    IFS=':' read -r tool lang <<< "$tool_info"
+    if command -v "$tool" &>/dev/null; then
+      ok "$tool ($lang) 已安装"
+    else
+      warn "$tool ($lang) 未安装"
+      missing+=("$tool:$lang")
+    fi
+  done
+
+  [ ${#missing[@]} -eq 0 ] && { ok "所有格式化工具已安装"; return 0; }
+
+  echo ""
+  warn "以下格式化工具未安装:"
+  for i in "${!missing[@]}"; do
+    IFS=':' read -r tool lang <<< "${missing[$i]}"
+    echo "  $((i + 1)). $tool ($lang)"
+  done
+
+  echo ""
+  info "是否要安装? (编号用空格分隔, 'all' 全部安装, 'n' 跳过)"
+  read -rp "选择: " choice
+
+  [[ "$choice" =~ ^[Nn]$ ]] && { warn "跳过格式化工具安装"; return 0; }
+
+  if [[ "$choice" == "all" ]]; then
+    for tool_info in "${missing[@]}"; do
+      IFS=':' read -r tool lang <<< "$tool_info"
+      install_formatter "$tool" "$lang"
+    done
+  else
+    for num in $choice; do
+      if [[ "$num" =~ ^[0-9]+$ ]] && [ "$num" -ge 1 ] && [ "$num" -le ${#missing[@]} ]; then
+        IFS=':' read -r tool lang <<< "${missing[$((num - 1))]}"
+        install_formatter "$tool" "$lang"
+      else
+        err "无效选择: $num"
+      fi
+    done
+  fi
 }
 
-# 复制目录函数
-copy_dir() {
-	local src_dir=$1
-	local dest_dir=$2
-	local dir_name=$3
+# ============================================================================
+# 安装: Claude Code 插件 (--claude)
+# ============================================================================
 
-	if [ ! -d "$dest_dir" ]; then
-		echo -e "${YELLOW}创建目录: $dest_dir${NC}"
-		mkdir -p "$dest_dir"
-	fi
+install_claude() {
+  local dest="$HOME/.claude/plugins/oh-my-agent"
 
-	echo -e "${GREEN}复制 $dir_name 到 $dest_dir${NC}"
-	cp -r "$src_dir"/* "$dest_dir/" 2>/dev/null || true
+  info "安装为 Claude Code 插件..."
+
+  mkdir -p "$dest"
+
+  # 复制核心目录
+  for dir in agents context script skills hooks .claude-plugin; do
+    [ -d "$SCRIPT_DIR/$dir" ] && cp -r "$SCRIPT_DIR/$dir" "$dest/"
+  done
+
+  # commands-md → commands (Claude Code 使用 MD 格式命令)
+  # 扁平化：将 commands-md/oma/*.md 直接拷贝到 commands/*.md
+  # 避免嵌套导致命令名变成 oh-my-agent:oma:xxx 而非 oh-my-agent:xxx
+  if [ -d "$SCRIPT_DIR/commands-md" ]; then
+    rm -rf "$dest/commands"
+    mkdir -p "$dest/commands"
+    # 查找所有子目录中的 .md 文件并扁平化拷贝
+    for cmdfile in "$SCRIPT_DIR/commands-md"/**/*.md "$SCRIPT_DIR/commands-md"/*.md; do
+      [ -f "$cmdfile" ] && cp "$cmdfile" "$dest/commands/"
+    done
+  fi
+
+  # 复制 CLAUDE.md
+  [ -f "$SCRIPT_DIR/CLAUDE.md" ] && cp "$SCRIPT_DIR/CLAUDE.md" "$dest/"
+
+  ok "Claude Code 插件安装成功"
+  echo "  安装位置: $dest"
 }
 
-# 更新 settings.json 函数
-update_settings() {
-	local settings_file=$1
+# ============================================================================
+# 安装: iFlow (--global / --local)
+# ============================================================================
 
-	# 如果 settings.json 不存在，创建一个空的
-	if [ ! -f "$settings_file" ]; then
-		echo "{}" >"$settings_file"
-	fi
+install_iflow() {
+  local install_type=$1
+  local base_dir
 
-	# 检查是否已经包含 hooks 配置
-	if grep -q '"hooks"' "$settings_file" 2>/dev/null; then
-		echo -e "${YELLOW}settings.json 已包含 hooks 配置，跳过更新${NC}"
-		return
-	fi
+  if [ "$install_type" = "global" ]; then
+    base_dir="$HOME/.iflow"
+  else
+    base_dir="$SCRIPT_DIR/.iflow"
+  fi
 
-	# 读取现有内容并添加 hooks 配置
-	local temp_file=$(mktemp)
-	local hooks_config='{
-  "hooks": {
-    "SessionStart": [
-      {
-        "matcher": "startup|resume",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "cli-lsp-client start",
-            "timeout": 30
-          },
-          {
-            "type": "command",
-            "command": "bash script/state-utils.sh init"
-          }
-        ]
-      }
-    ],
-    "PreToolUse": [
-      {
-        "matcher": "Edit|MultiEdit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "cli-lsp-client iflow-cli-hook",
-            "timeout": 30
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Edit|MultiEdit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "cli-lsp-client iflow-cli-hook",
-            "timeout": 30
-          },
-          {
-            "type": "command",
-            "command": "bash script/auto-format.sh"
-          }
-        ]
-      }
-    ]
-  }
-}'
+  info "开始 iFlow ${install_type} 安装到 $base_dir"
 
-	# 使用 jq 合并 JSON，如果没有 jq 则使用简单的字符串处理
-	if command -v jq &>/dev/null; then
-		jq --argjson hooks "$hooks_config" '. * $hooks' "$settings_file" >"$temp_file"
-		mv "$temp_file" "$settings_file"
-	else
-		# 简单处理：将 hooks_config 追加到现有 JSON
-		echo "$hooks_config" >"$temp_file"
-		# 这里简化处理，实际应该合并 JSON 对象
-		echo -e "${YELLOW}警告: 未安装 jq，settings.json 可能需要手动合并${NC}"
-		echo -e "${GREEN}请将以下内容添加到 $settings_file:${NC}"
-		echo "$hooks_config"
-	fi
+  # 1. 依赖
+  check_and_install_bun || { err "bun 安装失败，终止"; exit 1; }
+  check_and_install_formatters
 
-	echo -e "${GREEN}✓ 已更新 settings.json${NC}"
+  # 2. 复制核心目录
+  for dir in agents context script skills; do
+    if [ -d "$SCRIPT_DIR/$dir" ]; then
+      mkdir -p "$base_dir/$dir"
+      cp -r "$SCRIPT_DIR/$dir"/* "$base_dir/$dir/" 2>/dev/null || true
+      ok "复制 $dir"
+    fi
+  done
+
+  # 3. commands-toml → commands (iFlow 使用 TOML 格式命令)
+  if [ -d "$SCRIPT_DIR/commands-toml" ]; then
+    mkdir -p "$base_dir/commands"
+    rm -rf "$base_dir/commands"/*
+    cp -r "$SCRIPT_DIR/commands-toml"/* "$base_dir/commands/" 2>/dev/null || true
+    ok "复制 commands (TOML)"
+  fi
+
+  # 4. 更新 settings.json (写入 hooks)
+  local settings="$base_dir/settings.json"
+  if [ ! -f "$settings" ]; then
+    echo '{}' > "$settings"
+  fi
+
+  if grep -q '"hooks"' "$settings" 2>/dev/null; then
+    warn "settings.json 已包含 hooks 配置，跳过"
+  else
+    local hooks_json='{"hooks":{"SessionStart":[{"matcher":"startup|resume","hooks":[{"type":"command","command":"bash script/state-utils.sh init"}]}],"PostToolUse":[{"matcher":"Edit|MultiEdit|Write","hooks":[{"type":"command","command":"bash script/auto-format.sh"}]}]}}'
+
+    if command -v jq &>/dev/null; then
+      local tmp=$(mktemp)
+      jq --argjson h "$hooks_json" '. * $h' "$settings" > "$tmp" && mv "$tmp" "$settings"
+      ok "已更新 settings.json (hooks)"
+    else
+      warn "未安装 jq，请手动将以下内容合并到 $settings:"
+      echo "$hooks_json" | python3 -m json.tool 2>/dev/null || echo "$hooks_json"
+    fi
+  fi
+
+  ok "iFlow ${install_type} 安装完成"
+  echo "  安装位置: $base_dir"
 }
 
-# 显示帮助信息
+# ============================================================================
+# 卸载
+# ============================================================================
+
+uninstall() {
+  local targets=()
+
+  [ -d "$HOME/.claude/plugins/oh-my-agent" ] && targets+=("claude:$HOME/.claude/plugins/oh-my-agent")
+  [ -d "$HOME/.iflow" ] && targets+=("global:$HOME/.iflow")
+  [ -d "$SCRIPT_DIR/.iflow" ] && targets+=("local:$SCRIPT_DIR/.iflow")
+
+  if [ ${#targets[@]} -eq 0 ]; then
+    warn "未找到任何已安装的 oh-my-agent"
+    return 0
+  fi
+
+  echo "已安装的目标:"
+  echo ""
+  for i in "${!targets[@]}"; do
+    IFS=':' read -r name path <<< "${targets[$i]}"
+    echo "  $((i + 1)). [$name] $path"
+  done
+  echo ""
+  info "选择要卸载的目标 (编号用空格分隔, 'all' 全部卸载, 'n' 取消)"
+  read -rp "选择: " choice
+
+  [[ "$choice" =~ ^[Nn]$ ]] && { warn "已取消"; return 0; }
+
+  local to_remove=()
+  if [[ "$choice" == "all" ]]; then
+    to_remove=("${targets[@]}")
+  else
+    for num in $choice; do
+      if [[ "$num" =~ ^[0-9]+$ ]] && [ "$num" -ge 1 ] && [ "$num" -le ${#targets[@]} ]; then
+        to_remove+=("${targets[$((num - 1))]}")
+      else
+        err "无效选择: $num"
+      fi
+    done
+  fi
+
+  for entry in "${to_remove[@]}"; do
+    IFS=':' read -r name path <<< "$entry"
+    rm -rf "$path"
+    ok "已卸载 [$name]: $path"
+  done
+}
+
+# ============================================================================
+# 帮助与参数解析
+# ============================================================================
+
 show_help() {
-	cat <<EOF
-iFlow CLI 安装脚本
+  cat <<EOF
+oh-my-agent (oma) 安装脚本
 
 用法:
     bash install.sh [选项]
 
 选项:
-    -g, --global     全局安装到 ~/.iflow
-    -l, --local      本地安装到当前目录下的 .iflow
-    -h, --help       显示此帮助信息
+    -c, --claude      安装为 Claude Code 插件 (~/.claude/plugins/oh-my-agent)
+                      使用 commands-md → commands
+    -g, --global      全局安装到 ~/.iflow
+                      使用 commands-toml → commands
+    -l, --local       本地安装到 ./.iflow
+                      使用 commands-toml → commands
+    -u, --uninstall   卸载已安装的 oh-my-agent
+    -h, --help        显示帮助
 
 示例:
-    bash install.sh --global   # 全局安装
-    bash install.sh --local    # 本地安装
+    bash install.sh --claude      # Claude Code 插件 (MD 命令)
+    bash install.sh --global      # 全局 iFlow (TOML 命令)
+    bash install.sh --local       # 本地 iFlow (TOML 命令)
+    bash install.sh --uninstall   # 交互式选择要卸载的目标
 EOF
 }
 
-# 主安装函数
-install() {
-	local install_type=$1
-	local base_dir
+# --- 入口 ---
 
-	if [ "$install_type" = "global" ]; then
-		base_dir="$HOME/.iflow"
-		echo -e "${GREEN}开始全局安装到 $base_dir${NC}"
-	else
-		base_dir="$SCRIPT_DIR/.iflow"
-		echo -e "${GREEN}开始本地安装到 $base_dir${NC}"
-	fi
-
-	# 1. 检查并安装 bun
-	check_and_install_bun || {
-		echo -e "${RED}✗ bun 安装失败，终止安装${NC}"
-		exit 1
-	}
-
-	# 2. 安装 cli-lsp-client
-	install_cli_lsp_client || {
-		echo -e "${YELLOW}cli-lsp-client 安装失败，继续安装其他组件${NC}"
-	}
-
-	# 2.5. 检查并安装 rust-analyzer
-	check_and_install_rust_analyzer
-	# 3. 检查和安装格式化工具
-	check_and_install_formatters
-
-	# 4. 检查源目录
-	check_dirs
-
-	# 5. 复制各个目录
-	for dir in "${DIRS[@]}"; do
-		copy_dir "$SCRIPT_DIR/$dir" "$base_dir/$dir" "$dir"
-	done
-
-	# 6. 更新 settings.json
-	update_settings "$base_dir/settings.json"
-
-	echo -e "${GREEN}✓ 安装完成！${NC}"
-	echo -e "安装位置: $base_dir"
-}
-
-# 解析命令行参数
 if [ $# -eq 0 ]; then
-	show_help
-	exit 0
+  show_help
+  exit 0
 fi
 
 case "$1" in
--g | --global)
-	install "global"
-	;;
--l | --local)
-	install "local"
-	;;
--h | --help)
-	show_help
-	;;
-*)
-	echo -e "${RED}错误: 未知选项 '$1'${NC}"
-	show_help
-	exit 1
-	;;
+  -c|--claude)
+    # 检查 Claude Code 必需目录
+    for dir in commands-md agents skills script; do
+      if [ ! -d "$SCRIPT_DIR/$dir" ]; then
+        err "目录 $dir 不存在"
+        exit 1
+      fi
+    done
+    check_and_install_formatters
+    install_claude
+    ;;
+  -g|--global)
+    install_iflow "global"
+    ;;
+  -l|--local)
+    install_iflow "local"
+    ;;
+  -u|--uninstall)
+    uninstall
+    ;;
+  -h|--help)
+    show_help
+    ;;
+  *)
+    err "未知选项 '$1'"
+    show_help
+    exit 1
+    ;;
 esac

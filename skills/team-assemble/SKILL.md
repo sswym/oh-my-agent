@@ -17,8 +17,8 @@ description : "动态组装适合任务的智能体团队，请求批准，然�
 
 1. 分析任务形状（领域、输出目标、风险姿态）。
 2. 分别选择领域专家和格式专家。
-3. 当广度高时生成并行研究通道（`omi-researcher` xN）。
-4. 分配决策通道（`omi-consultant` 或 `omi-architect`）和质量通道（`omi-reviewer`、`omi-verifier`、`omi-debugger`）。
+3. 当广度高时生成并行研究通道（`oma-researcher` xN）。
+4. 分配决策通道（`oma-consultant` 或 `oma-architect`）和质量通道（`oma-reviewer`、`oma-verifier`、`oma-debugger`）。
 5. 按角色分配模型配置文件：
    - 判断/门控：`glm-5`
    - 实现密集型：`glm-4.7`

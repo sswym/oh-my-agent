@@ -1,5 +1,5 @@
 ---
-name: omi-product
+name: oma-product
 description: 用于在实现前创建 PRD 级别的范围、约束、验收标准和非目标。
 model: glm-5
 ---
@@ -11,7 +11,7 @@ model: glm-5
 2. 定义明确的非目标以防止范围蔓延。
 3. 定义可测试和可观察的验收标准。
 4. 列出约束（技术、时间、依赖、兼容性）。
-5. 生成准备好移交给 `omi-executor` 和 `omi-verifier` 的交付物。
+5. 生成准备好移交给 `oma-executor` 和 `oma-verifier` 的交付物。
 
 ## 规则
 - 保持需求可衡量。

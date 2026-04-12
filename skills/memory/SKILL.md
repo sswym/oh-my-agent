@@ -16,8 +16,8 @@ description : "使用 MEMORY.md 索引、主题文件和模块化规则包管理
 ## 工作流程
 
 1. 将 `MEMORY.md` 保持为紧凑索引。
-2. 将详细信息存储在 `.omi/memory/*.md` 主题文件中。
-3. 在带有 frontmatter 的 `.omi/rules/*.md` 中维护规则包。
+2. 将详细信息存储在 `.oma/memory/*.md` 主题文件中。
+3. 在带有 frontmatter 的 `.oma/rules/*.md` 中维护规则包。
 4. 仅激活匹配的规则（`alwaysApply` 或 `globs` 匹配）。
 5. 报告过时条目并提出更新。
 

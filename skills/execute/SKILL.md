@@ -38,5 +38,5 @@ description : "快速且安全地实现范围限定的任务，然后验证和�
 
 ## 注意事项
 
-- 对于高风险或跨领域的更改，升级到 `omi-reviewer`。
-- 当检查失败时立即使用 `omi-debugger`。
+- 对于高风险或跨领域的更改，升级到 `oma-reviewer`。
+- 当检查失败时立即使用 `oma-debugger`。
