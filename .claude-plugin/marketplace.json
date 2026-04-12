@@ -10,7 +10,7 @@
     "plugins": [
         {
             "name": "oh-my-agent",
-            "source": {"repo": "sswym/oh-my-iflow", "ref": "main"},
+            "source": ".",
             "description": "多智能体工作流扩展，提供完整的 AI 辅助编程工作流",
             "version": "1.0.0",
             "author": {
