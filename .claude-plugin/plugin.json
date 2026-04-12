@@ -17,6 +17,5 @@
     "iflow"
   ],
   "skills": "./skills/",
-  "agents": "./agents/",
   "commands": "./commands-md/"
 }
