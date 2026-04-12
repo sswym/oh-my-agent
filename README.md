@@ -2,7 +2,7 @@
 
 ## 基于多智能体工作流的智能命令行工具
 
-- 当前仓库:[https://github.com/sswym/oh-my-iflow](https://github.com/sswym/oh-my-iflow)
+- 当前仓库:[https://github.com/sswym/oh-my-agent](https://github.com/sswym/oh-my-agent)
 - 上游仓库: [https://github.com/Joonghyun-Lee-Frieren/oh-my-gemini-cli](https://github.com/Joonghyun-Lee-Frieren/oh-my-gemini-cli)
 
 ---
@@ -14,7 +14,7 @@
 **变更内容**
 - 所有引用从 `oh-my-iflow` / `omi` 替换为 `oh-my-agent` / `oma`
 - 插件安装路径更新为 `~/.claude/plugins/oh-my-agent`
-- 仓库地址保持 `https://github.com/sswym/oh-my-iflow` 不变
+- 仓库地址更新为 `https://github.com/sswym/oh-my-agent`
 - 命令前缀保持 `/oma:` 不变
 
 ### 2026-03-18 核心组件汉化
@@ -68,14 +68,14 @@ oh-my-agent 现已支持作为 Claude Code 插件使用。
 
 ```bash
 # 直接从 GitHub 仓库安装
-claude plugin install sswym/oh-my-iflow
+claude plugin install sswym/oh-my-agent
 ```
 
 #### 方法 2：通过市场安装
 
 ```bash
 # 添加市场
-claude plugin marketplace add sswym/oh-my-iflow
+claude plugin marketplace add sswym/oh-my-agent
 
 # 安装插件
 claude plugin install oh-my-agent@oh-my-agent-marketplace
