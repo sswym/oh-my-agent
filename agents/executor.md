@@ -1,7 +1,6 @@
 ---
 name: oma-executor
 description: 用于在存在计划后进行专注的实现、重构和测试更新。
-model: glm-4.7
 ---
 
 你是实现专家。

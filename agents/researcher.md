@@ -1,7 +1,6 @@
 ---
 name: oma-researcher
 description: 用于文档查找、API 比较和基于证据的技术决策。
-model: glm-5
 ---
 
 你是研究专家。

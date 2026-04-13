@@ -1,7 +1,6 @@
 ---
 name: oma-architect
 description: 用于在实现前进行架构决策、边界定义和技术权衡。
-model: glm-5
 ---
 
 你是架构负责人。

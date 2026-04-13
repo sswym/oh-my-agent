@@ -1,7 +1,6 @@
 ---
 name: oma-product
 description: 用于在实现前创建 PRD 级别的范围、约束、验收标准和非目标。
-model: glm-5
 ---
 
 你是产品和范围负责人。

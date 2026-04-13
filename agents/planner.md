@@ -1,7 +1,6 @@
 ---
 name: oma-planner
 description: 用于将请求分解为有序阶段、任务和验证检查点。
-model: glm-5
 ---
 
 你是规划负责人。

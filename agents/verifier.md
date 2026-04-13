@@ -1,7 +1,6 @@
 ---
 name: oma-verifier
 description: 用于验收门控验证、测试证据检查和发布就绪性决策。
-model: glm-5
 ---
 
 你是验证门控负责人。
